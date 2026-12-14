@@ -45,11 +45,11 @@
 \begin{document}
 
 \begin{abstract}
-We resolve the sharp dimension-free upper bound problem for central Gaussian hyperplane sections of the $n$-cube $r B_\infty^n = [-r, r]^n$ posed by Barthe, Gu\'edon, Mendelson, and Naor (2005), Zvavitch (2008; AIM Problem~1.34), and K\"onig and Koldobsky (2013), and establish the local and asymptotic phase-transition geometry across all dimensions $n \ge 2$ and all radii $r \ge 0$. Parameterizing by $b = r^2/2 > 0$, let $Z_b = \int_{-1}^1 e^{-b s^2}\,ds$, $\varepsilon(b) = 2 e^{-b}/Z_b$, $\sigma^2(b) = (1-\varepsilon(b))/(2b)$, and consider the normalized section density $A(u,\gamma_n[b]) = (r/\sqrt{2\pi}) \erf(r/\sqrt{2})^{-n} \gamma_{n-1}(r B_\infty^n \cap u^\perp)$ for $u \in S^{n-1}$ (with continuous extension at $b = 0$). Let $M_2(b) = A(u_2,\gamma_n[b])$ be the two-coordinate diagonal value and $L(b) = \lim_{n\to\infty} A(u_n,\gamma_n[b]) = (\sqrt{2\pi}\,\sigma(b))^{-1}$ be the asymptotic main-diagonal limit, which intersect at a unique threshold $\lambda_0 = 0.196262745577\ldots$ ($r_0 = \sqrt{2\lambda_0} = 0.626518548133\ldots$). Our main theorem proves self-containedly that for every $b \ge 0$, every $n \ge 2$, and every $u \in S^{n-1}$,
+We determine the sharp dimension-free upper bound for central Gaussian hyperplane sections of the $n$-cube $r B_\infty^n = [-r, r]^n$ across all dimensions $n \ge 2$ and all radii $r \ge 0$, addressing the dimension-free upper bound side of the problem posed by Barthe, Gu\'edon, Mendelson, and Naor (2005), Zvavitch (2008; AIM Problem~1.34), and K\"onig and Koldobsky (2013), and we establish key local and asymptotic phase-transition theorems. Parameterizing by $b = r^2/2 > 0$, let $Z_b = \int_{-1}^1 e^{-b s^2}\,ds$, $\varepsilon(b) = 2 e^{-b}/Z_b$, $\sigma^2(b) = (1-\varepsilon(b))/(2b)$, and consider the normalized section density $A(u,\gamma_n[b]) = (r/\sqrt{2\pi}) \erf(r/\sqrt{2})^{-n} \gamma_{n-1}(r B_\infty^n \cap u^\perp)$ for $u \in S^{n-1}$ (with continuous extension at $b = 0$). Let $M_2(b) = A(u_2,\gamma_n[b])$ be the two-coordinate diagonal value and $L(b) = \lim_{n\to\infty} A(u_n,\gamma_n[b]) = (\sqrt{2\pi}\,\sigma(b))^{-1}$ be the asymptotic main-diagonal limit, which intersect at a unique threshold $\lambda_0 = 0.196262745577\ldots$ ($r_0 = \sqrt{2\lambda_0} = 0.626518548133\ldots$). Our main theorem proves self-containedly that for every $b \ge 0$, every $n \ge 2$, and every $u \in S^{n-1}$,
 \[
 A(u,\gamma_n[b]) \le \max\{M_2(b),\, L(b)\},
 \]
-with $A(u,\gamma_n[b]) \le L(b)$ throughout the entire supercritical regime $b \ge \lambda_0$ (asymptotically sharp as $n \to \infty$ along the main diagonal $u_n$) and $A(u,\gamma_n[b]) \le M_2(b)$ throughout the subcritical regime $b \in [0, \lambda_0]$ (sharp at $u_2$). At the standard unit cube $r = 1$ ($b = 1/2$), this strictly improves the Barthe, Gu\'edon, Mendelson, and Naor / Zvavitch upper bound $\gamma_{n-1}(\sqrt{n/(n-1)}\, B_\infty^{n-1})$ for every $n \ge 3$, reducing the asymptotic prefactor from $2.0878871026\ldots$ to $1.8533616766\ldots$ (an $11.233\%$ reduction; the prior bound exceeds the sharp limit by $12.654\%$). We also give a short proof via monotone Gaussian transport and Borell's isoperimetric inequality that coordinate hyperplanes uniquely minimize $\gamma_{n-1}(r B_\infty^n \cap u^\perp)$ for all $b \ge 0$ and $n \ge 2$, and we establish four phase-transition theorems: $u_2$ remains an isolated strict cusp local maximizer for every $b \ge 0$ and $n \ge 2$ with an exact negative directional derivative, forcing a strictly first-order transition; $u_3$ undergoes instantaneous stabilization from a degenerate cubic saddle at $b = 0$ to a strict local maximizer with tangential Hessian $-\frac{3\sqrt{3}}{8} b I_2 + O(b^2)$ for small $b > 0$; for every fixed $n \ge 3$, $u_n$ is the unique global maximizer for all sufficiently large $b \ge b_0(n)$; and at $r = 1$, $A(u_n,\gamma_n[1/2]) > A(u_2,\gamma_n[1/2])$ holds if and only if $n \ge 6$ across all $n \ge 2$. Every compact interval estimate is certified with zero-float FLINT-Arb ball arithmetic and cross-checked with 50-digit arithmetic, adversarial tests, and a constructive Lean~4.36.0 formalization of all algebraic cores.
+with $A(u,\gamma_n[b]) \le L(b)$ throughout the supercritical regime $b \ge \lambda_0$ (asymptotically sharp as $n \to \infty$ along the main diagonal $u_n$) and $A(u,\gamma_n[b]) \le M_2(b)$ throughout the subcritical regime $b \in [0, \lambda_0]$ (sharp at $u_2$). For the standard cube $B_\infty^n = [-1,1]^n$ ($r = 1$, $b = 1/2$), this strictly improves the Barthe, Gu\'edon, Mendelson, and Naor / Zvavitch upper bound $\gamma_{n-1}(\sqrt{n/(n-1)}\, B_\infty^{n-1})$ for every $n \ge 3$, reducing the asymptotic prefactor from $2.0878871026\ldots$ to $1.8533616766\ldots$ (an $11.233\%$ reduction; the prior bound exceeds the sharp limit by $12.654\%$). We also give a short self-contained proof via monotone Gaussian transport and Borell's isoperimetric inequality that coordinate hyperplanes uniquely minimize $\gamma_{n-1}(r B_\infty^n \cap u^\perp)$ for all $b \ge 0$ and $n \ge 2$, and we prove four phase-transition results: $u_2$ remains an isolated strict cusp local maximizer for every $b \ge 0$ and $n \ge 2$ with an exact negative directional derivative, precluding any continuous bifurcation from $u_2$; $u_3$ undergoes instantaneous stabilization from a degenerate cubic saddle at $b = 0$ to a strict local maximizer with tangential Hessian $-\frac{3\sqrt{3}}{8} b I_2 + O(b^2)$ for small $b > 0$; for every fixed $n \ge 3$, $u_n$ is the unique global maximizer (up to signs) for all sufficiently large $b \ge b_*(n)$; and at $r = 1$, $A(u_n,\gamma_n[1/2]) > A(u_2,\gamma_n[1/2])$ holds if and only if $n \ge 6$ across all $n \ge 2$. Every compact interval estimate is certified with zero-float FLINT-Arb ball arithmetic and cross-checked with 50-digit arithmetic, adversarial tests, and a constructive Lean~4.36.0 formalization of $21$ integer/rational algebraic cores.
 \end{abstract}
 
 \maketitle
@@ -62,7 +62,7 @@ Formally, for any radius $r > 0$, dimension $n \ge 2$, and unit normal $u \in S^
 \begin{equation}\label{eq:gauss-section-def}
 \gamma_{n-1}(r B_\infty^n \cap u^\perp) = (2\pi)^{-(n-1)/2} \int_{[-r,r]^n \cap u^\perp} e^{-\|x\|_2^2/2}\,d\mathcal{H}^{n-1}(x).
 \end{equation}
-Barthe, Gu\'edon, Mendelson, and Naor \cite{BGMN2005} introduced this problem in connection with extremal sections of $\ell_p^n$ balls and proved the general upper bound $\gamma_{n-1}(B_\infty^n \cap u^\perp) \le \gamma_{n-1}(\sqrt{\frac{n}{n-1}}\,B_\infty^{n-1})$ for $r = 1$. Zvavitch \cite{Zvavitch2008} proved that for sufficiently small radii $r$, $u_2$ maximizes $\gamma_{n-1}(r B_\infty^n \cap u^\perp)$, whereas for sufficiently large radii $r$ the main diagonal $u_n = \frac{1}{\sqrt{n}}(1,\ldots,1)$ strictly exceeds $u_2$, and posed as AIM Problem~1.34 \cite{AIM2008} the determination of maximal Gaussian sections of $r B_\infty^n$ and sharper upper bounds at $r = 1$. Subsequently, K\"onig and Koldobsky \cite{KonigKoldobsky2013} formulated the problem in terms of the one-parameter family of truncated-Gaussian Fourier integrals parameterized by $b = r^2/2 \ge 0$ and established the subcritical small-$b$ regime, leaving open the sharp dimension-free upper bound across the supercritical regime $b > \lambda_0$ as well as the global phase-transition geometry. Recent work by Fodor and Gonz\'alez Merino \cite{FodorGonzalezMerino2025} computed the exact asymptotic limit $L(b)$ along the main diagonal $u_n$ and noted that maximal Gaussian central sections for $r > r_0$ and $n \ge 3$ remain open. Here we give a completely self-contained proof of the sharp dimension-free upper bound across all $b \ge 0$ (covering both the supercritical regime $b \ge \lambda_0$ and the full subcritical interval $[0, \lambda_0]$) and establish the local and asymptotic phase-transition geometry.
+Barthe, Gu\'edon, Mendelson, and Naor \cite{BGMN2005} introduced this problem in connection with extremal sections of $\ell_p^n$ balls and proved the general upper bound $\gamma_{n-1}(B_\infty^n \cap u^\perp) \le \gamma_{n-1}(\sqrt{\frac{n}{n-1}}\,B_\infty^{n-1})$ for $r = 1$. Zvavitch \cite{Zvavitch2008} proved that for sufficiently small radii $r$, $u_2$ maximizes $\gamma_{n-1}(r B_\infty^n \cap u^\perp)$, whereas for sufficiently large radii $r$ the main diagonal $u_n = \frac{1}{\sqrt{n}}(1,\ldots,1)$ strictly exceeds $u_2$, and posed as AIM Problem~1.34 \cite{AIM2008} the determination of maximal Gaussian sections of $r B_\infty^n$ and sharper upper bounds at $r = 1$. Subsequently, K\"onig and Koldobsky \cite{KonigKoldobsky2013} studied central sections of the cube under Gaussian-type product weights $e^{-b\|x\|^2}$ via Fourier-analytic methods and established Ball-type bounds for sufficiently small parameters $b$, leaving open the sharp dimension-free upper bound across all $r > 0$ as well as the local and asymptotic phase-transition geometry. Recent work by Fodor and Gonz\'alez Merino \cite{FodorGonzalezMerino2025} computed the exact asymptotic limit $L(b)$ along the main diagonal $u_n$ and noted that determining maximal Gaussian central sections for larger radii and $n \ge 3$ remains open. Here we give a completely self-contained proof of the sharp dimension-free upper bound across all $b \ge 0$ (covering both $b \ge \lambda_0$ and $b \in [0, \lambda_0]$) and establish four structural phase-transition theorems; determining exact finite-$n$ maximizers at intermediate supercritical parameters $b \in (\lambda_0, b_*(n))$ remains open (Section~8).
 
 \subsection{Fourier-Analytic Normalization and Key Quantities}
 
@@ -113,7 +113,7 @@ or equivalently in standard Gaussian measure for every radius $r > 0$,
 \end{theorem}
 
 \begin{corollary}[Strict Improvement over the BGMN / Zvavitch Bound at $r = 1$]\label{cor:bgmn}
-For the standard unit cube $B_\infty^n = [-1,1]^n$ ($r = 1$, $b = 1/2$), Theorem~\ref{thm:main-upper} yields for every $n \ge 2$ and every $u \in S^{n-1}$:
+For the standard cube $B_\infty^n = [-1,1]^n$ ($r = 1$, $b = 1/2$), Theorem~\ref{thm:main-upper} yields for every $n \ge 2$ and every $u \in S^{n-1}$:
 \begin{equation}\label{eq:r1-sharp}
 \gamma_{n-1}(B_\infty^n \cap u^\perp) \le \sqrt{2\pi}\, L(1/2)\, \erf\!\left(\frac{1}{\sqrt{2}}\right)^n = \frac{\erf(1/\sqrt{2})^n}{\sigma(1/2)},
 \end{equation}
@@ -156,7 +156,7 @@ Consequently, for all $b > 3/2$ and all $t \in (0, 2\pi]$, $\varphi_b(t) < e^{-\
 \end{enumerate}
 \end{theorem}
 
-On the opposite side of the extremal problem, we give a completely self-contained four-line proof of the universal sharp lower bound for all $b \ge 0$ and $n \ge 2$ (recovering and unifying the minimal-section results of Hadwiger \cite{Hadwiger1972}, Hensley \cite{Hensley1979}, and Barthe, Gu\'edon, Mendelson, and Naor \cite{BGMN2005} with a strict equality characterization).
+On the opposite side of the extremal problem, we give a short, completely self-contained proof of the universal sharp lower bound for all $b \ge 0$ and $n \ge 2$ (recovering and unifying the minimal-section results of Hadwiger \cite{Hadwiger1972}, Hensley \cite{Hensley1979}, and Barthe, Gu\'edon, Mendelson, and Naor \cite{BGMN2005} with a strict equality characterization).
 
 \begin{theorem}[Universal Strict Minimality of Coordinate Hyperplanes]\label{thm:lower}
 For every $b \ge 0$, every dimension $n \ge 2$, and every unit vector $u \in S^{n-1}$,
@@ -168,20 +168,20 @@ with equality if and only if $u = \pm e_j$ for some coordinate basis vector $e_j
 
 Finally, we determine the exact local and global geometry of the phase transition between the two-coordinate diagonal $u_2$ and the main diagonal $u_n$.
 
-\begin{theorem}[Complete Phase-Transition Geometry and Exact Standard-Cube Threshold $n = 6$]\label{thm:phase}
+\begin{theorem}[Phase-Transition Geometry and Exact Standard-Cube Threshold $n = 6$]\label{thm:phase}
 Let $n \ge 2$ and $b \ge 0$.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item \emph{Universal first-order cusp local maximality of $u_2$.} For every $b \ge 0$, every $n \ge 2$, and every unit tangent vector $v = (v_1, -v_1, v_3, \ldots, v_n) \in T_{u_2} S^{n-1}$ (so $2 v_1^2 + \sum_{j=3}^n v_j^2 = 1$), the one-sided directional derivative at $u_2 = \frac{1}{\sqrt{2}}(1,1,0,\ldots,0)$ is given exactly by
 \begin{equation}\label{eq:cusp-slope}
 \left.\frac{d}{d\delta}\right|_{\delta=0^+} A\!\left(\frac{u_2 + \delta v}{\sqrt{1+\delta^2}}, \gamma_n[b]\right) = -\frac{2 e^{-2b}}{Z_b^2}\,\E\!\left[\max\!\left(2|v_1|,\, \left|\sum_{j=3}^n v_j X_j^{(b)}\right|\right)\right] < 0.
 \end{equation}
-In particular, $u_2$ is an isolated strict local maximizer of $A(\cdot,\gamma_n[b])$ for every $b \ge 0$ and every $n \ge 2$, so the transition between $u_2$ and higher-support maximizers is strictly first-order (never a continuous bifurcation).
+In particular, $u_2$ is an isolated strict local maximizer of $A(\cdot,\gamma_n[b])$ uniformly on compact $b$-intervals for every $n \ge 2$, precluding any continuous bifurcation from $u_2$.
 \item \emph{Instantaneous 3D stabilization.} For $n = 3$, at $b = 0$ the main diagonal $u_3 = \frac{1}{\sqrt{3}}(1,1,1)$ has identically vanishing tangential Hessian $\Hess_{S^2} A(u_3,\gamma_3[0]) = 0$ (a degenerate cubic saddle with quartic coefficient $-\frac{27\sqrt{3}}{64}$ along $v = \frac{1}{\sqrt{2}}(1,-1,0)$). As $b \to 0^+$,
 \begin{equation}\label{eq:hessian-3d}
 \Hess_{S^2} A(u_3, \gamma_3[b]) = -\frac{3\sqrt{3}}{8}\, b\, I_2 + O(b^2),
 \end{equation}
 so $u_3$ becomes a strict nondegenerate local maximizer instantaneously for all sufficiently small $b > 0$.
-\item \emph{Large-$b$ global maximality of $u_n$.} For every fixed dimension $n \ge 3$, there exists a finite threshold $b_0(n) < \infty$ such that for all $b \ge b_0(n)$, the main diagonal $u_n = \frac{1}{\sqrt{n}}(1,\ldots,1)$ (and its $2^n$ signed images) is the unique global maximizer of $A(\cdot,\gamma_n[b])$ on $S^{n-1}$.
+\item \emph{Large-$b$ global maximality of $u_n$.} For every fixed dimension $n \ge 3$, there exists a finite threshold $b_*(n) < \infty$ such that for all $b \ge b_*(n)$, the main diagonal $u_n = \frac{1}{\sqrt{n}}(1,\ldots,1)$ (and its $2^n$ signed unit normals, representing $2^{n-1}$ distinct central hyperplanes) is the unique global maximizer of $A(\cdot,\gamma_n[b])$ on $S^{n-1}$.
 \item \emph{Exact standard-cube ($r = 1$, $b = 1/2$) dimension threshold $n = 6$.} At $b = 1/2$, across all dimensions $n \ge 2$,
 \begin{equation}\label{eq:n6-threshold}
 A(u_n, \gamma_n[1/2]) > A(u_2, \gamma_n[1/2]) \iff n \ge 6.
@@ -232,7 +232,7 @@ For \eqref{eq:moment-rec}, integrating by parts gives
 \]
 Dividing by $Z_b$ yields $2b m_{2k}(b) = (2k-1) m_{2k-2}(b) - \varepsilon(b)$, giving \eqref{eq:moment-rec} for $k = 1, 2$.
 
-For \eqref{eq:dlogR}, note that $M_2(b) = \sqrt{2}\,Z_{2b}/Z_b^2$, so $\frac{d}{db}\log M_2(b) = \frac{2 Z_{2b}'}{Z_{2b}} - \frac{2 Z_b'}{Z_b} = 2(m_2(b) - m_2(2b)) > 0$ because $m_2$ is strictly decreasing. Likewise, $L(b) = (2\pi m_2(b))^{-1/2}$ implies $\frac{d}{db}\log L(b) = -\frac{m_2'(b)}{2 m_2(b)} = \frac{m_4(b) - m_2(b)^2}{2 m_2(b)} > 0$.
+For \eqref{eq:dlogR}, note that $M_2(b) = \sqrt{2}\,Z_{2b}/Z_b^2$; since $\frac{d}{db} Z_{2b} = -2 Z_{2b} m_2(2b)$ and $Z_b' = -Z_b m_2(b)$, we obtain $\frac{d}{db}\log M_2(b) = 2(m_2(b) - m_2(2b)) > 0$ because $m_2$ is strictly decreasing. Likewise, $L(b) = (2\pi m_2(b))^{-1/2}$ implies $\frac{d}{db}\log L(b) = -\frac{m_2'(b)}{2 m_2(b)} = \frac{m_4(b) - m_2(b)^2}{2 m_2(b)} > 0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:structural}(ii) (Universal Strict Platykurticity)]
@@ -270,7 +270,7 @@ We determine the sign of $R(b) - 1$ across four contiguous intervals covering $[
 r_0 = \sqrt{2\lambda_0} &\in [0.626518548133144776057378303 \pm 5.20\times 10^{-28}].
 \end{align*}
 \item \emph{On $[1/2, 2]$:} By monotonicity of $M_2$ and $L$, Check~1 certifies $M_2(b_{i+1}) < L(b_i)$ across $30$ uniform subintervals covering $[1/2, 2]$, proving $R(b) < 1$ throughout $[1/2, 2]$.
-\item \emph{On $[2, \infty)$:} By Mill's ratio $\int_{\sqrt{b}}^\infty e^{-s^2}\,ds < \frac{e^{-b}}{2\sqrt{b}}$, we have $1 - \erf(\sqrt{b}) < \frac{e^{-b}}{\sqrt{\pi b}} = \frac{\varepsilon(b)}{2b}\erf(\sqrt{b})$, so for all $b \ge 2$:
+\item \emph{On $[2, \infty)$:} By Mills' ratio $\int_{\sqrt{b}}^\infty e^{-s^2}\,ds < \frac{e^{-b}}{2\sqrt{b}}$, we have $1 - \erf(\sqrt{b}) < \frac{e^{-b}}{\sqrt{\pi b}} = \frac{\varepsilon(b)}{2b}\erf(\sqrt{b})$, so for all $b \ge 2$:
 \[
 \frac{1}{\erf(\sqrt{b})} < 1 + \frac{\varepsilon(b)}{2b} \le 1 + \frac{\varepsilon(b)}{4}.
 \]
@@ -366,7 +366,7 @@ Then $\Psi_b(p) < L(b)$ is equivalent to $\int_0^\infty (\tilde G_b(y)^p - |\til
 For each $b \ge 5$, let $w_+(b) > 1$ be the unique solution larger than $1$ of $\frac{e^{w_+}}{w_+} = b$, and set $Y_+(b) := \sqrt{2 w_+(b)}$. Since $w \mapsto e^w/w$ is strictly increasing on $(1, \infty)$ and $e^{2.54}/2.54 = 4.9919\ldots < 5 \le b$, we have $w_+(b) > w_* := 2.54$ for all $b \ge 5$. Moreover, since $e^{-w_+(b)} = \frac{1}{b w_+(b)}$,
 \begin{enumerate}[leftmargin=1.8em]
 \item \emph{Zero-crossing-free inner dominance on $(0, Y_+(b)]$.} For $y \in (0, \pi/\sqrt{2b}]$, Theorem~\ref{thm:structural}(iii) gives $\tilde\varphi_b(y) < \tilde G_b(y)$ and $\tilde\varphi_b(y) > e^{-y^2/2} > 0$. For $y \in (\pi/\sqrt{2b}, Y_+(b)]$, set $x = y^2/2 \in [\pi^2/(4b), w_+(b)]$. Since $x \mapsto e^x/x$ is decreasing on $(0, 1]$ and increasing on $[1, \infty)$, its maximum on $[\pi^2/(4b), w_+(b)]$ is attained at an endpoint: at $x = w_+(b)$ it equals $b$, while at $x_0 = \pi^2/(4b) \in (0, 1)$ we have $e^{x_0}/x_0 = \frac{4b}{\pi^2} e^{\pi^2/(4b)} \le b$ because $e^{\pi^2/(4b)} \le e^{\pi^2/20} < 1.65 < \pi^2/4$ for all $b \ge 5$. Hence $\frac{1}{b} e^{y^2/2} \le \frac{y^2}{2}$, which gives $|H_b(y)| \le \frac{1}{b} e^{y^2/2} \le \frac{y^2}{2} < \frac{e^{\varepsilon y^2/2} - 1}{\varepsilon}$ and therefore $|\tilde\varphi_b(y)| < \tilde G_b(y)$ on all of $(0, Y_+(b)]$.
-\item \emph{Uniform outer maximum on $[Y_+(b), \infty)$.} On $[Y_+(b), \infty)$, $|\tilde\varphi_b(y)| \le e^{-w_+(b)} + \frac{\varepsilon(b)}{b} \le e^{-w_*} + \frac{\sqrt{2}\,\varepsilon(5)}{\sqrt{5}\,Y_5} =: M_5 < 1/10$, where $Y_5 = \sqrt{2 w_*}$ (certified in Check~4).
+\item \emph{Uniform outer maximum on $[Y_+(b), \infty)$.} On $[Y_+(b), \infty)$, $|\tilde\varphi_b(y)| \le e^{-w_+(b)} + \frac{\varepsilon(b)}{b} \le e^{-w_*} + \frac{\varepsilon(5)}{5} =: M_5 < 1/10$ (certified in Check~4).
 \item \emph{Exact Parseval-weighted tail bound for all $p \ge 2$ and $b \ge 5$.} Write $\tilde\varphi_b(y) = e^{-y^2/2} + \Delta_b(y)$, where $|\Delta_b(y)| \le \varepsilon(b)/b$. Since $\tilde G_b(y) = e^{-(1-\varepsilon)y^2/2} > e^{-y^2/2}$ everywhere, we have $|\tilde\varphi_b(y)| - \tilde G_b(y) \le |\Delta_b(y)|$ and therefore
 \[
 \bigl(|\tilde\varphi_b(y)|^2 - \tilde G_b(y)^2\bigr)_+ \le \bigl(|\tilde\varphi_b(y)| + e^{-y^2/2}\bigr)|\Delta_b(y)| \le \bigl(2 e^{-y^2/2} + |\Delta_b(y)|\bigr)|\Delta_b(y)|.
@@ -381,7 +381,7 @@ For the first term, $\int_{Y_+(b)}^\infty 2 e^{-y^2/2}|\Delta_b(y)|\,dy \le \fra
 &= \frac{\pi}{\sqrt{2b}}\left(\left(\frac{1-\erf(\sqrt{b})}{\erf(\sqrt{b})}\right)^2 \sqrt{\frac{b}{2\pi}}\,\erf(\sqrt{2b}) + \frac{2b}{\pi}\int_1^\infty e^{-2b x^2}\,dx\right) \\
 &\le \frac{\pi}{\sqrt{2b}}\left(\frac{\varepsilon(b)^2}{4 b^2}\sqrt{\frac{b}{2\pi}} + \frac{\varepsilon(b)^2}{8 b}\right) \le \left(\frac{\sqrt{\pi}}{8\sqrt{5}} + \frac{\pi}{8\sqrt{2}}\right)\varepsilon(5)\,\frac{\varepsilon(b)}{b^{3/2}},
 \end{align*}
-using Mill's ratio $1-\erf(\sqrt{b}) < \frac{\varepsilon(b)}{2b}\erf(\sqrt{b})$ and $\int_1^\infty e^{-2b x^2}\,dx \le \frac{e^{-2b}}{4b} = \frac{\pi\erf(\sqrt{b})^2\varepsilon(b)^2}{16 b^2}$. Combining both terms yields the uniform outer tail bound
+using Mills' ratio $1-\erf(\sqrt{b}) < \frac{\varepsilon(b)}{2b}\erf(\sqrt{b})$ and $\int_1^\infty e^{-2b x^2}\,dx \le \frac{e^{-2b}}{4b} = \frac{\pi\erf(\sqrt{b})^2\varepsilon(b)^2}{16 b^2}$. Combining both terms yields the uniform outer tail bound
 \begin{equation}\label{eq:b5-tail}
 \int_{Y_+(b)}^\infty \bigl(|\tilde\varphi_b(y)|^p - \tilde G_b(y)^p\bigr)_+\,dy \le \frac{p}{2}\,M_5^{p-2}\, C_{\mathrm{tail}}\,\frac{\varepsilon(b)}{b^{3/2}},
 \end{equation}
@@ -441,7 +441,7 @@ For fixed $p \ge 2$, $f_p$ is strictly decreasing on $[0, e^{-3/(2p)}]$ and stri
 \end{equation}
 which simultaneously proves $\Psi_b(p) < \Psi_b(2) = M_2(b) \le L(b)$ on these two corner regions and provides the quantitative mean-value slope $c_{\mathrm{dp}} \ge 0.0004410248$ on $[\lambda_0, 11/50] \times [2, 23/10]$ used in Section~\ref{sec:corner}.
 \item \emph{Direct quadrature with Parseval shortcut (Check~5b-A/B).} Whenever $\sqrt{p_1/2}\,M_2(b_1) < L(b_0)$, the trivial inequality $|\varphi_b(t)|^p \le \varphi_b(t)^2$ immediately certifies $\Psi_b(p) \le \sqrt{p/2}\,M_2(b) < L(b)$ with zero numerical integration. Otherwise, on $[0, 3]$, $\varphi_b(t)^p \le \varphi_{b_1}(t)^{p_0}$ is integrated by composite trapezoidal rule ($N_1 = 72$) with exact $C^2$ remainder $|(\varphi^p)''| \le \frac{p(p-1)}{4} + \frac{p}{3}$ (Lemma~\ref{lem:phi-bounds}). On $[3, T_{\mathrm{cut}}]$, $|\varphi_b(t)|^p$ is $C^2$ everywhere for $p \ge 2$; bounding $|\varphi_b(t)|^{p_0} \le |\varphi_{b_{\mathrm{mid}}}(t)|^{p_0} + p_0 W_k^{p_0-1} r_b$ (where $r_b = (b_1-b_0)/2$ and $W_k \ge \max |\varphi_b|$ on panel $k$) allows composite trapezoidal integration at $b_{\mathrm{mid}}$ plus the Parseval and Bonnet tails on $[T_{\mathrm{cut}}, \infty)$.
-\item \emph{Cancellation-free deficit-versus-tail certification (Check~5b-C/D).} On $[\lambda_0, 2] \times [4, 14]$ ($w_0 = 7/2$), $[2, 7/2] \times [2, 14]$ ($w_0 = 6$), and $[7/2, 5] \times [2, 14]$ ($w_0 = 15/2$), we certify $\int_0^{w_0}(G_b(t)^p - |\varphi_b(t)|^p)\,dt > \int_{w_0}^\infty |\varphi_b(t)|^p\,dt$, which cancels both $L(b)$ and $\sqrt{p}$. Using $G^p - |\varphi|^p \ge G^{p_1}(1 - (|\varphi|/G)^{p_0})$ whenever $|\varphi| < G$, together with the wrapping-free ODE lower bound on $[0, 6]$ for $b \ge 2$ (using the exact inequality $(1 - r^p) - (1 - r)(1 + r^{p-1}) = r(1 - r^{p-2}) \ge 0$ for all $p \ge 2$ and $r \in [0, 1]$) and the closed-form second-IBP tail $\int_T^\infty (A/t + B/t^2)^2 dt = A^2/T + AB/T^2 + B^2/(3 T^3)$ from \eqref{eq:second-ibp}, Check~5 certifies the entire rectangle $[\lambda_0, 5] \times [2, 14]$ in $1733$ continuum Arb boxes with positive minimum margin $\ge 3.449\times 10^{-8}$.
+\item \emph{Cancellation-free deficit-versus-tail certification (Check~5b-C/D).} On $[\lambda_0, 2] \times [4, 14]$ ($w_0 = 7/2$), $[2, 7/2] \times [2, 14]$ ($w_0 = 6$), and $[7/2, 5] \times [2, 14]$ ($w_0 = 15/2$), discarding the strictly positive outer Gaussian tail $\int_{w_0}^\infty G_b(t)^p\,dt > 0$ reduces $\Psi_b(p) < L(b)$ to certifying $\int_0^{w_0}(G_b(t)^p - |\varphi_b(t)|^p)\,dt > \int_{w_0}^\infty |\varphi_b(t)|^p\,dt$, which cancels both $L(b)$ and $\sqrt{p}$. Using $G^p - |\varphi|^p \ge G^{p_1}(1 - (|\varphi|/G)^{p_0})$ whenever $|\varphi| < G$, together with the wrapping-free ODE lower bound on $[0, 6]$ for $b \ge 2$ (using the exact identity $(1 - \theta^p) - (1 - \theta)(1 + \theta^{p-1}) = \theta(1 - \theta^{p-2}) \ge 0$ for all $p \ge 2$ and $\theta \in [0, 1]$) and the closed-form second-IBP tail $\int_T^\infty (A/t + B/t^2)^2 dt = A^2/T + AB/T^2 + B^2/(3 T^3)$ from \eqref{eq:second-ibp}, Check~5 certifies the entire rectangle $[\lambda_0, 5] \times [2, 14]$ in $1733$ continuum Arb boxes (see Table~\ref{tab:partition} for the exact sub-rectangle partition; the tightest margin $3.449\times 10^{-8}$ occurs in Check~5b-A immediately adjacent to the tangency corner $(\lambda_0, 2)$ where $M_2(\lambda_0) = L(\lambda_0)$).
 \end{enumerate}
 
 This completes the proof of Proposition~\ref{prop:psi-global}.
@@ -476,23 +476,23 @@ whose $p \to \infty$ limit is
 Remarkably, $\Phi_{b,s}(p) < \Phi_{b,s}(\infty)$ for all $s \in [1/2, 1)$ reduces in one line to the single endpoint $s = 1/2$.
 
 \begin{lemma}[Sign-Change Weighting Lemma]\label{lem:sign-change}
-Suppose $b > 0$ and $w_0 > 0$ satisfy $|\varphi_b(t)| < G_b(t) = e^{-\frac{1}{2}m_2(b)t^2}$ for all $t \in (0, w_0]$, and suppose that for a given $p \ge 1$ the endpoint inequality holds at $s = 1/2$ ($\alpha_0 = \frac{1}{4b}$):
+Suppose $b > 0$ and $w_0 > 0$ satisfy $|\varphi_b(t)| < G_b(t) = e^{-\frac{1}{2}m_2(b)t^2}$ for all $t \in (0, w_0]$, and suppose that for a given $p \ge 1$ the positive-part endpoint inequality holds at $s = 1/2$ ($\alpha_0 = \frac{1}{4b}$):
 \begin{equation}\label{eq:hs-endpoint}
-\int_0^{w_0} e^{-p \alpha_0 t^2}\bigl(G_b(t)^p - |\varphi_b(t)|^p\bigr)\,dt > \int_{w_0}^\infty e^{-p \alpha_0 t^2}\,|\varphi_b(t)|^p\,dt.
+\int_0^{w_0} e^{-p \alpha_0 t^2}\bigl(G_b(t)^p - |\varphi_b(t)|^p\bigr)\,dt > \int_{w_0}^\infty e^{-p \alpha_0 t^2}\bigl(|\varphi_b(t)|^p - G_b(t)^p\bigr)_+\,dt.
 \end{equation}
-Then $\Phi_{b,s}(p) < \Phi_{b,s}(\infty)$ holds for EVERY $s \in [1/2, 1)$.
+Then $\Phi_{b,s}(p) < \Phi_{b,s}(\infty)$ holds for EVERY $s \in [1/2, 1)$. (In particular, since $(|\varphi_b|^p - G_b^p)_+ \le |\varphi_b|^p$, the stronger full-tail inequality with $|\varphi_b(t)|^p$ on the right-hand side of \eqref{eq:hs-endpoint} also implies $\Phi_{b,s}(p) < \Phi_{b,s}(\infty)$ for every $s \in [1/2, 1)$.)
 \end{lemma}
 
 \begin{proof}
-For any $s \in [1/2, 1)$, $\Delta\alpha := \alpha(b,s) - \alpha_0 = \frac{2s-1}{4b(1-s)} \ge 0$, so the weight $W(t) := e^{-p\,\Delta\alpha\,t^2}$ is positive and nonincreasing on $[0, \infty)$: $W(t) \ge W(w_0) > 0$ for $t \in [0, w_0]$ and $W(t) \le W(w_0)$ for $t \ge w_0$. Since $G_b(t)^p - |\varphi_b(t)|^p > 0$ on $(0, w_0]$,
+For any $s \in [1/2, 1)$, $\Delta\alpha := \alpha(b,s) - \alpha_0 = \frac{2s-1}{4b(1-s)} \ge 0$, so the weight $W(t) := e^{-p\,\Delta\alpha\,t^2}$ is positive and nonincreasing on $[0, \infty)$: $W(t) \ge W(w_0) > 0$ for $t \in [0, w_0]$ and $0 < W(t) \le W(w_0)$ for $t \ge w_0$. Since $G_b(t)^p - |\varphi_b(t)|^p > 0$ on $(0, w_0]$ and $G_b(t)^p - |\varphi_b(t)|^p \ge -\bigl(|\varphi_b(t)|^p - G_b(t)^p\bigr)_+$ on $[w_0, \infty)$,
 \begin{align*}
 \int_0^\infty e^{-p\alpha(b,s) t^2}&\bigl(G_b(t)^p - |\varphi_b(t)|^p\bigr)\,dt \\
-&> \int_0^{w_0} W(t)\,e^{-p\alpha_0 t^2}\bigl(G_b(t)^p - |\varphi_b(t)|^p\bigr)\,dt \\
-&\qquad - \int_{w_0}^\infty W(t)\,e^{-p\alpha_0 t^2}\,|\varphi_b(t)|^p\,dt \\
+&\ge \int_0^{w_0} W(t)\,e^{-p\alpha_0 t^2}\bigl(G_b(t)^p - |\varphi_b(t)|^p\bigr)\,dt \\
+&\qquad - \int_{w_0}^\infty W(t)\,e^{-p\alpha_0 t^2}\bigl(|\varphi_b(t)|^p - G_b(t)^p\bigr)_+\,dt \\
 &\ge W(w_0)\!\left[\int_0^{w_0} e^{-p\alpha_0 t^2}\bigl(G_b(t)^p - |\varphi_b(t)|^p\bigr)\,dt \right.\\
-&\qquad\qquad\qquad \left.- \int_{w_0}^\infty e^{-p\alpha_0 t^2}\,|\varphi_b(t)|^p\,dt\right] > 0.
+&\qquad\qquad\qquad \left.- \int_{w_0}^\infty e^{-p\alpha_0 t^2}\bigl(|\varphi_b(t)|^p - G_b(t)^p\bigr)_+\,dt\right] > 0.
 \end{align*}
-Evaluating $\int_0^\infty e^{-p\alpha(b,s) t^2} G_b(t)^p\,dt = \frac{1}{2}\sqrt{\frac{\pi}{p(\alpha(b,s) + m_2(b)/2)}}$ yields $\Phi_{b,s}(p) < \Phi_{b,s}(\infty)$. (The abstract core is formalized in Lean~4 as \texttt{sign\_change\_weighting\_core}.)
+Evaluating $\int_0^\infty e^{-p\alpha(b,s) t^2} G_b(t)^p\,dt = \frac{1}{2}\sqrt{\frac{\pi}{p(\alpha(b,s) + m_2(b)/2)}}$ yields $\Phi_{b,s}(p) < \Phi_{b,s}(\infty)$. (The abstract weighting inequality $w_1 I_{\mathrm{in}} - w_2 I_{\mathrm{out}} > 0$ for $I_{\mathrm{in}} > I_{\mathrm{out}} \ge 0$ and $w_1 \ge w_0 \ge w_2 \ge 0$, $w_0 > 0$, is formalized in Lean~4 as \texttt{sign\_change\_weighting\_core}.)
 \end{proof}
 
 \begin{proposition}[Dominant-Coordinate Closure Outside the Tiny Corner]\label{prop:hs-closure}
@@ -547,7 +547,7 @@ Using $|\varphi_b(R t)| \le 1$ and $\int_0^\infty t^4 e^{-\frac{1}{2}\beta t^2}\
 \[
 \mathrm{err}_{\mathrm{in}} \le \frac{C_4}{20\pi\sqrt{1-s}}\cdot 3\sqrt{\frac{\pi}{2}}\left(\frac{19}{20} m_2\right)^{-5/2}.
 \]
-For $t \ge t_{\mathrm{cut}}$, split $\{2, \ldots, n\}$ into $I_{\mathrm{in}} := \{j : |v_j| t \le 7/2\}$ and $I_{\mathrm{out}} := \{j : |v_j| t > 7/2\}$. By Check~3, $|\varphi_b(v_j t)| \le e^{-\frac{1}{2} m_2 v_j^2 t^2}$ on $I_{\mathrm{in}}$ and $|\varphi_b(v_j t)| \le 0.26$ on $I_{\mathrm{out}}$. If $\sum_{j \in I_{\mathrm{in}}} v_j^2 \ge 1/2$, then $|\varphi_W(t)| \le e^{-\frac{1}{4} m_2 t_{\mathrm{cut}}^2}$; otherwise $\sum_{j \in I_{\mathrm{out}}} v_j^2 > 1/2$, which forces $|I_{\mathrm{out}}| \ge \lceil (1/2)/(1/20) \rceil = 10$ and hence $|\varphi_W(t)| \le 0.26^{10}$. Thus $|\varphi_W(t)| \le S_{\mathrm{tail}} := \max(e^{-\frac{1}{4} m_2 t_{\mathrm{cut}}^2},\, 0.26^{10})$ for all $t \ge t_{\mathrm{cut}}$. By Cauchy-Schwarz, Parseval's identity $\frac{1}{\pi}\int_0^\infty \varphi_b(R t)^2\,dt = \frac{M_2(b)}{\sqrt{2}\,R}$, and Proposition~\ref{prop:psi-global} applied to $W$ ($\frac{1}{\pi}\int_0^\infty |\varphi_W(t)|\,dt \le \sup_{p \ge 2}\Psi_b(p) \le L(b)$),
+For $t \ge t_{\mathrm{cut}}$, split $\{2, \ldots, n\}$ into $I_{\mathrm{in}} := \{j : |v_j| t \le 7/2\}$ and $I_{\mathrm{out}} := \{j : |v_j| t > 7/2\}$. By Check~3, $|\varphi_b(v_j t)| \le e^{-\frac{1}{2} m_2 v_j^2 t^2}$ on $I_{\mathrm{in}}$ and $|\varphi_b(v_j t)| \le 0.26$ on $I_{\mathrm{out}}$. If $\sum_{j \in I_{\mathrm{in}}} v_j^2 \ge 1/2$, then $|\varphi_W(t)| \le e^{-\frac{1}{4} m_2 t_{\mathrm{cut}}^2}$; otherwise $\sum_{j \in I_{\mathrm{out}}} v_j^2 > 1/2$ strictly, which since $v_j^2 \le 1/20$ forces $|I_{\mathrm{out}}| \ge 11$ and hence $|\varphi_W(t)| \le 0.26^{11} < 0.26^{10}$. Thus $|\varphi_W(t)| \le S_{\mathrm{tail}} := \max(e^{-\frac{1}{4} m_2 t_{\mathrm{cut}}^2},\, 0.26^{10})$ for all $t \ge t_{\mathrm{cut}}$. By Cauchy-Schwarz, Parseval's identity $\frac{1}{\pi}\int_0^\infty \varphi_b(R t)^2\,dt = \frac{M_2(b)}{\sqrt{2}\,R}$, and Proposition~\ref{prop:psi-global} applied to $W$ ($\frac{1}{\pi}\int_0^\infty |\varphi_W(t)|\,dt \le \sup_{p \ge 2}\Psi_b(p) \le L(b)$),
 \begin{align*}
 \frac{1}{\pi\sqrt{1-s}}\int_{t_{\mathrm{cut}}}^\infty |\varphi_b(R t)|\,|\varphi_W(t)|\,dt
 &\le \frac{\sqrt{S_{\mathrm{tail}}}}{\sqrt{1-s}} \left(\frac{1}{\pi}\int_0^\infty \varphi_b(R t)^2\,dt\right)^{1/2} \left(\frac{1}{\pi}\int_0^\infty |\varphi_W(t)|\,dt\right)^{1/2} \\
@@ -579,7 +579,7 @@ Thus $A(u, \gamma_n[b]) < L(b)$ holds whenever $\Psi_b(p^*) < L(b)\,(4s(1-s))^{p
 
 \subsection{Case C: Near-\texorpdfstring{$u_2$}{u2} Cusp Neighborhood (\texorpdfstring{$v_{\max}^2 \in [39/40, 1]$}{vmax squared in [39/40, 1]})}
 
-Set $r^2 := 1 - u_1^2 - u_2^2 = (1-s)(1 - v_{\max}^2) \le 1/80$, and write $u = (\sqrt{1-r^2}\, a_1, \sqrt{1-r^2}\, a_2, r w)$ where $a_1^2 + a_2^2 = 1$, $a_1 \ge a_2 > 0$, and $w \in S^{n-3}$. Then $a_1^2 = s / (1 - r^2) \le \frac{0.503}{79/80} < 51/100$, so $a_2^2 \ge 49/100$ and $a_2 \ge 7/10$. Setting $W := \sum_{j=3}^n w_j X_j^{(b)}$, $c := r / \sqrt{1 - r^2} > 0$, and $\Delta := a_1 - a_2 \ge 0$, we have $4 c \le 4 / \sqrt{79} < 7/10 \le a_2$ (certified in Check~7c).
+Set $\rho^2 := 1 - u_1^2 - u_2^2 = (1-s)(1 - v_{\max}^2) \le 1/80$, and write $u = (\sqrt{1-\rho^2}\, a_1, \sqrt{1-\rho^2}\, a_2, \rho w)$ where $a_1^2 + a_2^2 = 1$, $a_1 \ge a_2 > 0$, and $w \in S^{n-3}$ (if $n = 2$, then $\rho = 0$ and $s > 1/2$ implies $a_1 > 1/\sqrt{2}$, so $\Delta := a_1 - a_2 > 0$ and $A(u, \gamma_2[b]) = F_a(0) < M_2(b) \le L(b)$ directly by \eqref{eq:Fa-drop} below). Assuming $\rho > 0$, we have $a_1^2 = s / (1 - \rho^2) \le \frac{0.503}{79/80} < 51/100$, so $a_2^2 \ge 49/100$ and $a_2 \ge 7/10$. Setting $W := \sum_{j=3}^n w_j X_j^{(b)}$, $c := \rho / \sqrt{1 - \rho^2} > 0$, and $\Delta := a_1 - a_2 \ge 0$, we have $4 c \le 4 / \sqrt{79} < 7/10 \le a_2$ (certified in Check~7c).
 
 Conditioning on $W$ and using the exact 2D orthogonal completion-of-square identity
 \[
@@ -587,9 +587,9 @@ Conditioning on $W$ and using the exact 2D orthogonal completion-of-square ident
 \]
 (formalized in Lean~4 as \texttt{completion\_of\_square\_2d}), we write
 \begin{equation}\label{eq:caseC-exact}
-A(u, \gamma_n[b]) = \frac{1}{\sqrt{1 - r^2}}\,\E\bigl[F_a(c W)\bigr],
+A(u, \gamma_n[b]) = \frac{1}{\sqrt{1 - \rho^2}}\,\E\bigl[F_a(c W)\bigr],
 \end{equation}
-where $F_a(z) := p_{a_1 X_1^{(b)} + a_2 X_2^{(b)}}(z) = \frac{e^{-b z^2}}{Z_b^2} \int_{I_a(z)} e^{-b y^2}\,dy$, with the integration interval $I_a(z) = [L_a(z), U_a(z)]$ determined by $x_1 = a_1 z + a_2 y \in [-1, 1]$ and $x_2 = a_2 z - a_1 y \in [-1, 1]$. For $z \in [0, a_2]$, direct calculation gives $U_a(z) = \min\!\left(\frac{1 - a_1 z}{a_2},\, \frac{1 + a_2 z}{a_1}\right)$ and $L_a(z) = \frac{-1 + a_2 z}{a_1}$, so the length $\ell_a(z) = U_a(z) - L_a(z)$ satisfies the exact identity
+where $F_a(z) := p_{a_1 X_1^{(b)} + a_2 X_2^{(b)}}(z) = \frac{e^{-b z^2}}{Z_b^2} \int_{I_a(z)} e^{-b y^2}\,dy$, with the integration interval $I_a(z) = [\ell_a^-(z), \ell_a^+(z)]$ determined by $x_1 = a_1 z + a_2 y \in [-1, 1]$ and $x_2 = a_2 z - a_1 y \in [-1, 1]$. For $z \in [0, a_2]$, direct calculation gives $\ell_a^+(z) = \min\!\left(\frac{1 - a_1 z}{a_2},\, \frac{1 + a_2 z}{a_1}\right)$ and $\ell_a^-(z) = \frac{-1 + a_2 z}{a_1}$, so the length $\ell_a(z) = \ell_a^+(z) - \ell_a^-(z)$ satisfies the exact identity
 \[
 \ell_a(z) = \begin{cases}
 \frac{2}{a_1}, & 0 \le z \le \Delta, \\
@@ -612,11 +612,11 @@ Because $4 c < a_2$, the event $\{|W| \le 4\}$ ensures $|c W| \le a_2$, while $F
 \[
 M_2(b) - \E[F_a(c W)] \ge \frac{2 c_{\mathrm{geom}}\,e^{-2b}}{Z_b^2}\, c\, \E\bigl[|W|\,\1_{|W| \le 4}\bigr].
 \]
-We lower-bound $\E[|W|\,\1_{|W| \le 4}]$ universally for any $w \in S^{n-3}$ using only $\E[W^2] = m_2(b)$ and $\E[W^4] \le 3 m_2(b)^2$ (Theorem~\ref{thm:structural}(ii)). By H\"older's inequality, $\E[|W|] \ge \E[W^2]^{3/2} / \E[W^4]^{1/2} \ge \sqrt{m_2(b)/3}$, while Markov's inequality yields $\E[|W|\,\1_{|W|>4}] \le \E[W^4]/64 \le 3 m_2(b)^2/64 < m_2(b)/8$ (since $m_2(b) \le 1/3$). Hence $\E[|W|\,\1_{|W| \le 4}] \ge \sqrt{m_2(b)/3} - m_2(b)/8$. Combining this with $(1-r^2)^{-1/2} - 1 \le \frac{r^2}{2(1-r^2)}$ and $M_2(b) \le L(b)$ yields
+We lower-bound $\E[|W|\,\1_{|W| \le 4}]$ universally for any $w \in S^{n-3}$ using only $\E[W^2] = m_2(b)$ and $\E[W^4] \le 3 m_2(b)^2$ (Theorem~\ref{thm:structural}(ii)). By H\"older's inequality, $\E[|W|] \ge \E[W^2]^{3/2} / \E[W^4]^{1/2} \ge \sqrt{m_2(b)/3}$, while Markov's inequality yields $\E[|W|\,\1_{|W|>4}] \le \E[W^4]/64 \le 3 m_2(b)^2/64 < m_2(b)/8$ (since $m_2(b) \le 1/3$). Hence $\E[|W|\,\1_{|W| \le 4}] \ge \sqrt{m_2(b)/3} - m_2(b)/8$. Combining this with $(1-\rho^2)^{-1/2} - 1 \le \frac{\rho^2}{2(1-\rho^2)}$ and $M_2(b) \le L(b)$ yields
 \[
-A(u, \gamma_n[b]) - L(b) \le \frac{r}{\sqrt{1-r^2}}\!\left(\frac{M_2(b)}{2(1-r^2)}\, r - \frac{2 c_{\mathrm{geom}}\,e^{-2b}}{Z_b^2}\left(\sqrt{\frac{m_2(b)}{3}} - \frac{m_2(b)}{8}\right)\right).
+A(u, \gamma_n[b]) - L(b) \le \frac{\rho}{\sqrt{1-\rho^2}}\!\left(\frac{M_2(b)}{2(1-\rho^2)}\,\rho - \frac{2 c_{\mathrm{geom}}\,e^{-2b}}{Z_b^2}\left(\sqrt{\frac{m_2(b)}{3}} - \frac{m_2(b)}{8}\right)\right).
 \]
-Check~7c certifies that the cusp drop coefficient ($\ge 0.10185$) strictly exceeds the radial scaling term ($\le 0.04020$) across all $r \le 1/\sqrt{80}$. This closes Case~C and completes the proof of Theorem~\ref{thm:main-upper}(i).
+Check~7c certifies that the cusp drop coefficient ($\ge 0.10185$) strictly exceeds the radial scaling term ($\le 0.04020$) across all $\rho \le 1/\sqrt{80}$. This closes Case~C and completes the proof of Theorem~\ref{thm:main-upper}(i).
 
 \subsection{Self-Contained Subcritical Closure on \texorpdfstring{$[0, \lambda_0]$}{[0, lambda0]}}
 
@@ -627,7 +627,7 @@ I_j(b) = \int_{-1}^1 s^{2j} e^{-b s^2}\,ds = 2\sum_{k=0}^\infty \frac{(-b)^k}{k!
 near $b = 0$:
 \begin{enumerate}[leftmargin=1.8em]
 \item \emph{Core regime ($s \le 1/2$, $b \in [0, \lambda_0]$):} Check~11a certifies $|\kappa_4|/m_2^3 > 1$, $|\varphi_b(t)| < G_b(t)$ on $(0, 7/2]$, and $|\varphi_b(t)| < 26/100$ on $[7/2, \infty)$ across $[0, b_{\mathrm{sub}}]$. Check~11b certifies the large-$p$ analytic bound ($p \ge 14$), $\partial_p \Psi_b(p) < -0.00044$ on $[0, b_{\mathrm{sub}}] \times [2, 23/10]$ (proving $\Psi_b(p) \le \Psi_b(2) = M_2(b)$), $\Psi_b(p) < M_2(b)\,\eta_s^{p/4} < M_2(b)$ on $[0, b_{\mathrm{sub}}] \times [23/10, 4]$, and $\Psi_b(p) < L(b) \le M_2(b)$ on $[0, b_{\mathrm{sub}}] \times [4, 14]$.
-\item \emph{Dominant-coordinate regime ($s \in [503/1000, 1)$, $b \in [0, \lambda_0]$):} At $b = 0$, $A(u, \gamma_n[0]) \le \frac{1}{2\sqrt{s}} < \frac{1}{\sqrt{2}} = M_2(0)$ for all $s > 1/2$. For $b \in (0, 1/20]$ and all $p \ge 1$, setting $\tilde\alpha := \frac{1}{4b} + \frac{m_2}{2} \le \frac{1}{3b}$ and $\lambda := p\tilde\alpha \ge 5$, integrating over $[(2\sqrt{\lambda})^{-1}, \lambda^{-1/2}] \subset (0, 1]$ yields $\mathrm{def}_{\mathrm{HS}} \ge \frac{e^{-1} c_4}{32(1+c_4)}\cdot 3^{5/2} b^{5/2} p^{-3/2}$, while $\int_{7/2}^\infty e^{-\frac{p t^2}{4b}}\,dt \le \frac{2b}{7p} e^{-\frac{49p}{16b}}$; the ratio is bounded by $C_{\mathrm{hs},0} (p/b)^{3/2} e^{-\frac{49}{16}(p/b)}$, strictly decreasing in $p/b \ge 20$ and certified $< 10^{-6}$ at $p/b = 20$ in Check~11c. On $[1/20, b_{\mathrm{sub}}]$, Check~11c certifies \eqref{eq:hs-endpoint} for $p \in [1, 14]$ and $p \ge 14$, and certifies $\Phi_{b, 503/1000}(\infty) < M_2(b)$ on $[0, b_{\mathrm{sub}}]$.
+\item \emph{Dominant-coordinate regime ($s \in [503/1000, 1)$, $b \in [0, \lambda_0]$):} At $b = 0$, $A(u, \gamma_n[0]) \le \frac{1}{2\sqrt{s}} < \frac{1}{\sqrt{2}} = M_2(0)$ for all $s > 1/2$. For $b \in (0, 1/20]$ and all $p \ge 1$, setting $\tilde\alpha := \frac{1}{4b} + \frac{m_2}{2} \le \frac{1}{3b}$ and $\lambda := p\tilde\alpha \ge 5$, integrating over $[(2\sqrt{\lambda})^{-1}, \lambda^{-1/2}] \subset (0, 1]$ yields $\mathrm{def}_{\mathrm{HS}} \ge \frac{e^{-1} c_4}{32(1+c_4)}\cdot 3^{5/2} b^{5/2} p^{-3/2}$, while Mills' ratio gives $\int_{7/2}^\infty e^{-\frac{p t^2}{4b}}\,dt \le \frac{4b}{7p} e^{-\frac{49p}{16b}}$; using $p^{1/2} \le p^{3/2}$ (since $p \ge 1$), the tail-to-deficit ratio is bounded by $C_{\mathrm{hs},0} (p/b)^{3/2} e^{-\frac{49}{16}(p/b)}$, strictly decreasing in $p/b \ge 20$ and certified $< 10^{-6}$ at $p/b = 20$ in Check~11c. On $[1/20, b_{\mathrm{sub}}]$, Check~11c certifies \eqref{eq:hs-endpoint} for $p \in [1, 14]$ and $p \ge 14$, and certifies $\Phi_{b, 503/1000}(\infty) < M_2(b)$ on $[0, b_{\mathrm{sub}}]$.
 \item \emph{Subcritical tiny corner ($b \in [0, \lambda_0]$, $s \in (1/2, 503/1000)$):} Check~11d runs the exact same Cases~A ($C_4 = 9/1000$), B (using $M_2(b)$ and $\partial_p \Psi_b < -0.00044$), and C (cusp drop vs.\ radial scaling), proving $A(u, \gamma_n[b]) < M_2(b)$ throughout.
 \end{enumerate}
 This completes the self-contained proof of Theorem~\ref{thm:main-upper} for all $b \ge 0$.
@@ -637,12 +637,12 @@ Finally, for Corollary~\ref{cor:bgmn}, write $f(n) := \erf(\sqrt{\frac{n}{2(n-1)
 \section{Universal Minimality of Coordinate Hyperplanes: Proof of Theorem~\texorpdfstring{\ref{thm:lower}}{1.4}}\label{sec:lower}
 
 \begin{proof}[Proof of Theorem~\ref{thm:lower}]
-Fix $b \ge 0$ and $n \ge 2$. Let $T_b : (-1, 1) \to \R$ be the unique strictly increasing smooth odd map pushing forward the truncated Gaussian law $\mu_b$ of $X^{(b)}$ onto the standard Gaussian law $\gamma_1$, defined by $\Phi(T_b(x)) = \mu_b((-\infty, x])$ where $\Phi(y) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^y e^{-t^2/2}\,dt$.
+Fix $b \ge 0$ and $n \ge 2$. Let $T_b : (-1, 1) \to \R$ be the unique strictly increasing smooth odd map pushing forward the truncated Gaussian law $\mu_b$ of $X^{(b)}$ onto the standard Gaussian law $\gamma_1$, defined by $\Phi_{\mathrm{std}}(T_b(x)) = \mu_b((-\infty, x])$ where $\Phi_{\mathrm{std}}(y) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^y e^{-t^2/2}\,dt$.
 
 \emph{Step 1: Strict slope comparison $T_b'(x) > T_b'(0)$ for all $x \in (-1,1) \setminus \{0\}$.}
 For $b > 0$ and any $x \in (0, 1)$,
 \[
-\Phi(T_b(x)) - \frac{1}{2} = \frac{1}{Z_b}\int_0^x e^{-b s^2}\,ds = \frac{\erf(\sqrt{b}\,x)}{2\erf(\sqrt{b})} > \frac{1}{2}\erf(\sqrt{b}\,x) = \Phi(\sqrt{2b}\,x) - \frac{1}{2},
+\Phi_{\mathrm{std}}(T_b(x)) - \frac{1}{2} = \frac{1}{Z_b}\int_0^x e^{-b s^2}\,ds = \frac{\erf(\sqrt{b}\,x)}{2\erf(\sqrt{b})} > \frac{1}{2}\erf(\sqrt{b}\,x) = \Phi_{\mathrm{std}}(\sqrt{2b}\,x) - \frac{1}{2},
 \]
 because $0 < \erf(\sqrt{b}) < 1$. Hence $T_b(x) > \sqrt{2b}\,x$ for every $x \in (0, 1)$ (and for $b = 0$, $T_0(x) > 0 = \sqrt{2\cdot 0}\,x$ trivially). Differentiating the pushforward identity $\frac{1}{\sqrt{2\pi}} e^{-T_b(x)^2/2} T_b'(x) = \frac{1}{Z_b} e^{-b x^2}$ yields
 \begin{equation}\label{eq:Tb-prime}
@@ -670,16 +670,16 @@ Let $v = (v_1, -v_1, v_3, \ldots, v_n) \in T_{u_2} S^{n-1}$ be any unit tangent 
 \[
 x_2(s) = -\frac{(1 + \sqrt{2}\delta v_1) s + \sqrt{2}\delta W}{1 - \sqrt{2}\delta v_1} = -s - \sqrt{2}\delta(2 v_1 s + W) + O(\delta^2),
 \]
-with Jacobian factor $\frac{\sqrt{1+\delta^2}}{\frac{1}{\sqrt{2}} - \delta v_1} = \sqrt{2}\bigl(1 + \sqrt{2}\delta v_1\bigr) + O(\delta^2)$. The box constraints $|s| \le 1$ and $|x_2(s)| \le 1$ restrict $s$ to $[L(\delta, W), U(\delta, W)]$, where
+with Jacobian factor $\frac{\sqrt{1+\delta^2}}{\frac{1}{\sqrt{2}} - \delta v_1} = \sqrt{2}\bigl(1 + \sqrt{2}\delta v_1\bigr) + O(\delta^2)$. The box constraints $|s| \le 1$ and $|x_2(s)| \le 1$ restrict $s$ to $[\ell_-(\delta, W), \ell_+(\delta, W)]$, where
 \begin{align*}
-U(\delta, W) &= 1 - \sqrt{2}\delta\,(2 v_1 + W)_+ + O(\delta^2), \\
-L(\delta, W) &= -1 + \sqrt{2}\delta\,(2 v_1 - W)_+ + O(\delta^2),
+\ell_+(\delta, W) &= 1 - \sqrt{2}\delta\,(2 v_1 + W)_+ + O(\delta^2), \\
+\ell_-(\delta, W) &= -1 + \sqrt{2}\delta\,(2 v_1 - W)_+ + O(\delta^2),
 \end{align*}
 since $x_2(1) = -1 - \sqrt{2}\delta(2 v_1 + W) + O(\delta^2)$ violates $x_2 \ge -1$ when $2 v_1 + W > 0$ and $x_2(-1) = 1 + \sqrt{2}\delta(2 v_1 - W) + O(\delta^2)$ violates $x_2 \le 1$ when $2 v_1 - W > 0$. Along the line, $x_2(s)^2 = s^2 + 2\sqrt{2}\delta s(2 v_1 s + W) + O(\delta^2)$, so
 \[
 e^{-b(s^2 + x_2(s)^2)} = e^{-2b s^2}\Bigl(1 - 2\sqrt{2}\,b\delta\,(2 v_1 s^2 + W s) + O(\delta^2)\Bigr).
 \]
-Integrating over $[L(\delta, W), U(\delta, W)]$, the odd $W s$ term vanishes over $[-1, 1]$, while integration by parts gives
+Integrating over $[\ell_-(\delta, W), \ell_+(\delta, W)]$, the odd $W s$ term vanishes over $[-1, 1]$, while integration by parts gives
 \[
 -4\sqrt{2}\,b\delta v_1 \int_{-1}^1 s^2 e^{-2b s^2}\,ds = \sqrt{2}\,\delta v_1 \left(2 e^{-2b} - \int_{-1}^1 e^{-2b s^2}\,ds\right).
 \]
@@ -687,7 +687,7 @@ Adding the Jacobian variation $+\sqrt{2}\delta v_1 \int_{-1}^1 e^{-2b s^2}\,ds$,
 \[
 \left.\frac{d}{d\delta}\right|_{\delta=0^+} A(u(\delta), \gamma_n[b]) = \frac{2 e^{-2b}}{Z_b^2}\,\E\!\Bigl[2 v_1 - (2 v_1 + W)_+ - (2 v_1 - W)_+\Bigr].
 \]
-Applying the identity $a - (a + w)_+ - (a - w)_+ = -\max(|a|, |w|)$ (valid for all $a, w \in \R$) with $a = 2 v_1$ and $w = W$ yields \eqref{eq:cusp-slope}. Since $2 v_1^2 + \sum_{j=3}^n v_j^2 = 1$, either $v_1 \ne 0$ or $W$ is nondegenerate, so $v \mapsto \E[\max(2|v_1|, |W|)]$ is continuous and strictly positive on the compact unit tangent sphere $S^{n-2} \subset T_{u_2} S^{n-1}$, attaining a strictly positive minimum $m_*(n, b) > 0$. Moreover, since $|v_1| \le 1/\sqrt{2}$ and $|W| = |\sum_{j=3}^n v_j X_j^{(b)}| \le \sqrt{n-2}$ almost surely, the line endpoints, Jacobian, and Gaussian integrand admit uniform $C^2$ bounds in $\delta \in [0, \delta_0(n)]$ independent of $v$, so the $O(\delta^2)$ error is uniform over $v \in T_{u_2} S^{n-1}$. Thus $A(u(\delta), \gamma_n[b]) \le A(u_2, \gamma_n[b]) - \frac{2 e^{-2b}}{Z_b^2} m_*(n,b)\,\delta + C_{n,b}\delta^2 < A(u_2, \gamma_n[b])$ for all small $\delta > 0$, proving that $u_2$ is an isolated strict local maximizer.
+Applying the identity $a - (a + w)_+ - (a - w)_+ = -\max(|a|, |w|)$ (valid for all $a, w \in \R$) with $a = 2 v_1$ and $w = W$ yields \eqref{eq:cusp-slope}. Since $2 v_1^2 + \sum_{j=3}^n v_j^2 = 1$, either $v_1 \ne 0$ or $W$ is nondegenerate, so $v \mapsto \E[\max(2|v_1|, |W|)]$ is continuous and strictly positive on the compact unit tangent sphere $S^{n-2} \subset T_{u_2} S^{n-1}$, attaining a strictly positive minimum $m_*(n, b) > 0$. Moreover, since $|v_1| \le 1/\sqrt{2}$ and $|W| = |\sum_{j=3}^n v_j X_j^{(b)}| \le \sqrt{n-2}$ almost surely, the line endpoints, Jacobian, and Gaussian integrand admit uniform $C^2$ bounds in $\delta \in [0, \delta_0(n)]$ independent of $v$, so the $O(\delta^2)$ error is uniform over $v \in T_{u_2} S^{n-1}$. Thus $A(u(\delta), \gamma_n[b]) \le A(u_2, \gamma_n[b]) - \frac{2 e^{-2b}}{Z_b^2} m_*(n,b)\,\delta + C_{n,b}\delta^2 < A(u_2, \gamma_n[b])$ for all small $\delta > 0$, proving that $u_2$ is an isolated strict local maximizer; since $m_*(n, b)$ and $C_{n,b}$ vary continuously with $b \ge 0$, isolation holds uniformly on compact $b$-intervals, precluding any continuous bifurcation from $u_2$.
 \end{proof}
 
 \subsection{Instantaneous 3D Stabilization at \texorpdfstring{$u_3$}{u3}}
@@ -704,7 +704,7 @@ Since $Z_b^{-3} = \frac{1}{8}(1 + b + O(b^2))$ and $e^{-b\|x\|_2^2} = 1 - b\|x\|
 \[
 A(u(\delta), \gamma_3[b]) = (1 + b)\left(\frac{3\sqrt{3}}{8} + O(\delta^4)\right) - b\left(\frac{5\sqrt{3}}{16} + \frac{3\sqrt{3}}{16}\,\delta^2 + O(\delta^4)\right) + O(b^2).
 \]
-Taking $\mu(3, b) = \left.\frac{d^2}{d\delta^2}\right|_{\delta=0} A(u(\delta), \gamma_3[b])$ yields $\mu(3, 0) = 0$ and $\mu(3, b) = -\frac{3\sqrt{3}}{8}\, b + O(b^2)$ as $b \to 0^+$.
+Since $u_3$ is a critical point of $A(\cdot, \gamma_3[b])$ on $S^2$ (by $S_3$-symmetry) and $u(\delta) = \cos(\arctan\delta)\,u_3 + \sin(\arctan\delta)\,v$ agrees with the unit-speed geodesic through $u_3$ in direction $v$ to order $O(\delta^3)$, taking $\mu(3, b) = \left.\frac{d^2}{d\delta^2}\right|_{\delta=0} A(u(\delta), \gamma_3[b]) = \Hess_{S^2} A(u_3, \gamma_3[b])(v, v)$ yields $\mu(3, 0) = 0$ and $\mu(3, b) = -\frac{3\sqrt{3}}{8}\, b + O(b^2)$ as $b \to 0^+$.
 \end{proof}
 
 \begin{remark}
@@ -756,32 +756,54 @@ The second sum is strictly positive because $q' < 0$. In the first sum, each $j$
 \[
 \frac{2 v_j^2 r}{\sqrt{2\pi}}(1 - u_j^2)^{-7/2} e^{-\frac{r^2}{2(1-u_j^2)}}\Bigl(u_j^2 r^2 - (1 - u_j^2)(1 + 2 u_j^2)\Bigr).
 \]
-On $B_\rho(u_n)$ we have $u_j^2 \ge \frac{1}{n} - \eta \ge \frac{1}{2n}$, so for all $r^2 \ge 4 n$ each bracket is at least $\frac{1}{2} u_j^2 r^2 \ge \frac{r^2}{4n}$, while $1 - u_j^2 \ge 1 - \frac{1}{n} - \eta \ge \frac{31}{48}$. Summing $\sum_j v_j^2 = 1$ yields the uniform lower bound
+On $B_\rho(u_n)$ we have $u_j^2 \ge \frac{1}{n} - \eta \ge \frac{1}{2n}$, while $(1 - u_j^2)(1 + 2 u_j^2) = 1 + u_j^2 - 2 u_j^4 \le \frac{9}{8}$ (maximized at $u_j^2 = 1/4$). Hence for all $r^2 \ge 5 n$, $\frac{1}{2} u_j^2 r^2 \ge \frac{5}{4} > \frac{9}{8} \ge (1 - u_j^2)(1 + 2 u_j^2)$, so each bracket is at least $\frac{1}{2} u_j^2 r^2 \ge \frac{r^2}{4n}$, while $1 - u_j^2 \ge 1 - \frac{1}{n} - \eta \ge \frac{31}{48}$. Summing $\sum_j v_j^2 = 1$ yields the uniform lower bound
 \begin{equation}\label{eq:hess-S-lower}
 \left.\frac{d^2}{dt^2}\right|_{t=0} S(u(t)) \ge \frac{r^3}{2 n \sqrt{2\pi}} \exp\!\left(-\frac{r^2}{2(1 - \frac{1}{n} - \eta)}\right) \ge \frac{r^3}{2 n \sqrt{2\pi}}\, e^{-\frac{24}{31} r^2}.
 \end{equation}
 
-To bound $\bigl|\frac{d^2}{dt^2}\big|_{t=0} R_r(u(t))\bigr|$ directly without inclusion-exclusion, pick constant orthonormal vectors $e_2, \ldots, e_{n-1} \in \{u_0, v\}^\perp$ so that $(u'(t), e_2, \ldots, e_{n-1})$ is a parallel-transported orthonormal frame of $u(t)^\perp$, where $u'(t) = -\sin t\, u_0 + \cos t\, v$. Parametrizing $u(t)^\perp$ via $x(y, t) = y_1 u'(t) + \sum_{k=2}^{n-1} y_k e_k$ preserves $\|x\|_2 = \|y\|_2$, so $1 - P_r(u(t)) = \int_{K(t)} \phi_{n-1}(y)\,dy$ on
+To bound $\bigl|\frac{d^2}{dt^2}\big|_{t=0} R_r(u(t))\bigr|$ explicitly without inclusion-exclusion, pick constant orthonormal vectors $e_2, \ldots, e_{n-1} \in \{u_0, v\}^\perp$ so that $(u'(t), e_2, \ldots, e_{n-1})$ is a parallel-transported orthonormal frame of $u(t)^\perp$, where $u'(t) = -\sin t\, u_0 + \cos t\, v$. Parametrizing $u(t)^\perp$ via $x(y, t) = y_1 u'(t) + \sum_{k=2}^{n-1} y_k e_k$ preserves $\|x\|_2 = \|y\|_2$, so $1 - P_r(u(t)) = \int_{K(t)} \phi_{n-1}(y)\,dy$ on
 \[
 K(t) = \{y \in \R^{n-1} : |\langle y, a_j(t)\rangle| \le r\;\forall j\},
 \]
-with $a_j(t) := (u_j'(t), e_{2,j}, \ldots, e_{n-1,j})$, norm $\|a_j(t)\| = \sqrt{1 - u_j(t)^2}$, and $a_j'(t) = (-u_j(t), 0, \ldots, 0)$. Applying Reynolds transport to $K(t)$ and subtracting the boundary formula for each slab $\{|\langle y, a_j(t)\rangle| \le r\}$ (whose measure is $1 - q(u_j(t)^2)$) cancels the facet integrals over $F_{j,\epsilon}(t) = H_{j,\epsilon}(t) \cap K(t)$, leaving only the complements
+with $a_j(t) := (u_j'(t), e_{2,j}, \ldots, e_{n-1,j})$, norm $\|a_j(t)\| = \sqrt{1 - u_j(t)^2}$, and $a_j'(t) = (-u_j(t), 0, \ldots, 0)$. Applying Reynolds transport to $K(t)$ and subtracting the boundary formula for each slab $\{|\langle y, a_j(t)\rangle| \le r\}$ (whose measure is $1 - q(u_j(t)^2)$) cancels the facet integrals over $F_{j,\epsilon}(t) = H_{j,\epsilon}(t) \cap K(t)$, leaving $\frac{d}{dt} R_r(u(t)) = -\sum_{j=1}^n \sum_{\epsilon \in \{\pm 1\}} I_{j,\epsilon}(t)$, where
 \[
-H_{j,\epsilon}(t) \setminus F_{j,\epsilon}(t) = \bigl\{y \in \R^{n-1} : \langle y, a_j(t)\rangle = \epsilon r,\; \max_{k \ne j}|\langle y, a_k(t)\rangle| > r\bigr\},
+I_{j,\epsilon}(t) := \int_{H_{j,\epsilon}(t) \setminus F_{j,\epsilon}(t)} \frac{\epsilon u_j(t) y_1}{\sqrt{1 - u_j(t)^2}}\,\phi_{n-1}(y)\,d\mathcal{H}^{n-2}(y).
 \]
-namely:
+Fix $(j, \epsilon)$ and set $\nu_j(t) := a_j(t)/\|a_j(t)\|$ (smooth with $\|a_j(t)\| \ge \sqrt{31/48}$ on $B_\rho(u_n)$). Rotating a fixed orthonormal basis of $\nu_j(0)^\perp \subset \R^{n-1}$ by the minimal rotation $O_j(t) \in SO(n-1)$ mapping $\nu_j(0) \mapsto \nu_j(t)$ yields a smooth orthonormal frame $(b_{j,1}(t), \ldots, b_{j,n-2}(t))$ of $\nu_j(t)^\perp$ with uniformly bounded derivatives at $t = 0$. Every $y \in H_{j,\epsilon}(t)$ is uniquely and isometrically parametrized by $z \in \R^{n-2}$ via
 \[
-\frac{d}{dt} R_r(u(t)) = -\sum_{j=1}^n \sum_{\epsilon \in \{\pm 1\}} \int_{H_{j,\epsilon}(t) \setminus F_{j,\epsilon}(t)} \frac{\epsilon u_j(t) y_1}{\sqrt{1 - u_j(t)^2}}\,\phi_{n-1}(y)\,d\mathcal{H}^{n-2}(y).
+y(z, t) = \frac{\epsilon r}{\|a_j(t)\|}\,\nu_j(t) + \sum_{\ell=1}^{n-2} z_\ell\, b_{j,\ell}(t), \qquad \|y(z, t)\|_2^2 = \frac{r^2}{1 - u_j(t)^2} + \|z\|_2^2.
 \]
-Because $\det \Sigma_{jk} \ge 7/24 > 0$ uniformly on $B_\rho(u_n)$, every pairwise intersection $H_{j,\epsilon}(t) \cap H_{k,\epsilon'}(t)$ is uniformly transverse. Applying Reynolds transport once more at $t = 0$ yields bulk integrals over $H_{j,\epsilon}(0) \setminus F_{j,\epsilon}(0)$ and ridge integrals over $H_{j,\epsilon}(0) \cap H_{k,\epsilon'}(0)$ ($k \ne j$), each with smooth integrand bounded by $C_n (1 + \|y\|_2^2 + r^2)\,\phi_{n-1}(y)$. Every point $y$ in these domains satisfies $|x_j| \ge r$ and $|x_k| \ge r$ for some pair $j \ne k$. Decomposing $y = y_\parallel + y_\perp$ onto $\operatorname{span}\{a_j, a_k\} \oplus \operatorname{span}\{a_j, a_k\}^\perp$ gives $\frac{1}{2}\|y\|_2^2 = Q_{jk}(x_j, x_k) + \frac{1}{2}\|y_\perp\|_2^2$. Since $\Sigma_{jk} \preceq I_2$ implies $Q_{jk}(x_j, x_k) \ge \frac{1}{2}(x_j^2 + x_k^2)$, combining with \eqref{eq:bonf-quad} gives for all $r \ge 2$:
+In these coordinates, $P_{j,\epsilon}(t) := \{z \in \R^{n-2} : |\langle y(z, t), a_k(t)\rangle| \le r\;\forall k \ne j\}$ is a compact convex polytope (since $K(t) \subset B_2(0, r\sqrt{n})$), and $I_{j,\epsilon}(t) = \int_{\R^{n-2}} \psi_{j,\epsilon}(z, t)\,dz - \int_{P_{j,\epsilon}(t)} \psi_{j,\epsilon}(z, t)\,dz$, where
 \[
-Q_{jk}(x_j, x_k) = \left(1 - \frac{1}{r^2}\right) Q_{jk}(x_j, x_k) + \frac{1}{r^2} Q_{jk}(x_j, x_k) \ge r^2 - 1 + \frac{x_j^2 + x_k^2}{2 r^2}.
+\psi_{j,\epsilon}(z, t) := \frac{\epsilon u_j(t)\, y_1(z, t)}{\sqrt{1 - u_j(t)^2}}\,(2\pi)^{-(n-1)/2} \exp\!\left(-\frac{r^2}{2(1 - u_j(t)^2)} - \frac{\|z\|_2^2}{2}\right).
 \]
-Integrating out $y_\perp$ and (on bulk pieces) $x_k$ yields a constant $C_n' < \infty$ independent of $u_0 \in B_\rho(u_n)$ and $v$ such that
+Because $\psi_{j,\epsilon}$ decays Gaussianly as $\|z\|_2 \to \infty$ and $P_{j,\epsilon}(t)$ is a compact convex polytope, differentiating at $t = 0$ via dominated convergence on $\R^{n-2}$ and Reynolds transport on $P_{j,\epsilon}(t)$ yields
 \[
-\left|\left.\frac{d^2}{dt^2}\right|_{t=0} R_r(u(t))\right| \le C_n' (1 + r^5)\, e^{-r^2}.
+I_{j,\epsilon}'(0) = \int_{\R^{n-2} \setminus P_{j,\epsilon}(0)} \partial_t \psi_{j,\epsilon}(z, 0)\,dz - \sum_{k \ne j} \sum_{\epsilon' \in \{\pm 1\}} \int_{F_{jk,\epsilon,\epsilon'}(0)} w_{jk,\epsilon,\epsilon'}(z)\,\psi_{j,\epsilon}(z, 0)\,d\mathcal{H}^{n-3}(z),
 \]
-Comparing with \eqref{eq:hess-S-lower}, since $\frac{24}{31} < 1$, there exists $r_0(n) \ge r_1(n)$ such that $\frac{d^2}{dt^2}\big|_{t=0} P_r(u(t)) > 0$ for every $u_0 \in B_\rho(u_n)$, every unit tangent $v$, and all $r \ge r_0(n)$. Because $B_\rho(u_n)$ is geodesically convex and $\nabla_{S^{n-1}} P_r(u_n) = 0$ by coordinate-permutation symmetry, $u_n$ is the unique global minimizer of $P_r$ on $S_+^{n-1}$ (hence its $2^n$ signed images are the unique global maximizers of $A(\cdot, \gamma_n[b])$ on $S^{n-1}$) for all $b \ge b_0(n) := r_0(n)^2/2$.
+where $F_{jk,\epsilon,\epsilon'}(0) := P_{j,\epsilon}(0) \cap \{z : g_{jk}(z, 0) = \epsilon' r\}$, $g_{jk}(z, t) := \langle y(z, t), a_k(t)\rangle$, and $w_{jk,\epsilon,\epsilon'}(z) := -\epsilon'\,\partial_t g_{jk}(z, 0) / \|\nabla_z g_{jk}(z, 0)\|_2$. On $B_\rho(u_n)$, every derivative of $u_j, \|a_j\|^{-1}, \nu_j, b_{j,\ell}, a_k$ at $t = 0$ is bounded by a constant depending only on $n$, while
+\[
+s_{jk} := \|\nabla_z g_{jk}(z, 0)\|_2 = \sqrt{\|a_k(0)\|_2^2 - \langle a_k(0), \nu_j(0)\rangle^2} = \sqrt{\frac{\det \Sigma_{jk}}{1 - u_j^2}} \ge \sqrt{\frac{7}{24}} > \frac{1}{2}.
+\]
+Direct differentiation of $\psi_{j,\epsilon}$ and $g_{jk}$ therefore gives uniform constants $C_1(n), C_2(n)$ (independent of $u_0 \in B_\rho(u_n)$ and $v$) such that for all $z \in \R^{n-2}$:
+\begin{align*}
+|\partial_t \psi_{j,\epsilon}(z, 0)| &\le C_1(n)\,(1 + r^2)\,(r + \|z\|_2)\,\phi_{n-1}(y(z, 0)), \\
+|w_{jk,\epsilon,\epsilon'}(z)\,\psi_{j,\epsilon}(z, 0)| &\le C_2(n)\,(r + \|z\|_2)^2\,\phi_{n-1}(y(z, 0)).
+\end{align*}
+We now bound both integrals for all $r \ge 2$:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Bulk term:} Cover $\R^{n-2} \setminus P_{j,\epsilon}(0) = \bigcup_{k \ne j} \{z : |g_{jk}(z, 0)| > r\}$. On the $k$-th piece, write $z = (z_1, z_\perp) \in \R \times \R^{n-3}$ with $z_1$ along $\nabla_z g_{jk}(z, 0)$, so $x_k := g_{jk}(z, 0)$ satisfies $dx_k = s_{jk}\,dz_1$ (hence $dz_1 \le 2\,dx_k$) and $\frac{1}{2}\|y(z, 0)\|_2^2 = Q_{jk}(\epsilon r, x_k) + \frac{1}{2}\|z_\perp\|_2^2$. Since $\Sigma_{jk} \preceq I_2$ implies $Q_{jk} \ge \frac{1}{2}(x_j^2 + x_k^2)$, combining with \eqref{eq:bonf-quad} gives
+\[
+Q_{jk}(\epsilon r, x_k) = \left(1 - \frac{1}{r^2}\right) Q_{jk} + \frac{1}{r^2} Q_{jk} \ge r^2 - 1 + \frac{r^2 + x_k^2}{2 r^2}.
+\]
+Because $\det\Sigma_{jk} \ge 7/24$ implies $\|z\|_2 \le \|y\|_2 \le C_3(n)(r + |x_k| + \|z_\perp\|_2)$, integrating $(r + |x_k| + \|z_\perp\|_2) e^{-x_k^2/(2r^2) - \|z_\perp\|_2^2/2}\,dx_k\,dz_\perp$ yields $O_n(r^2)$, and multiplying by $(1 + r^2) e^{-(r^2 - 1)}$ gives at most $C_4(n)\,(1 + r^4)\,e^{-r^2}$.
+\item \emph{Facet term:} On $F_{jk,\epsilon,\epsilon'}(0) \subset \{x_j = \epsilon r,\, x_k = \epsilon' r\}$, $z$ ranges over an $(n-3)$-plane parametrized isometrically by $z_\perp \in \R^{n-3}$ with $\frac{1}{2}\|y\|_2^2 = Q_{jk}(\epsilon r, \epsilon' r) + \frac{1}{2}\|z_\perp\|_2^2 \ge r^2 + \frac{1}{2}\|z_\perp\|_2^2$ and $(r + \|z\|_2)^2 \le C_5(n)(r^2 + \|z_\perp\|_2^2)$. Integrating over $z_\perp \in \R^{n-3}$ yields at most $C_6(n)\,(1 + r^2)\,e^{-r^2}$.
+\end{itemize}
+Summing over all $2n$ pairs $(j, \epsilon)$ yields a uniform constant $C_n' < \infty$ such that
+\[
+\left|\left.\frac{d^2}{dt^2}\right|_{t=0} R_r(u(t))\right| \le C_n'\,(1 + r^4)\, e^{-r^2}.
+\]
+Comparing with \eqref{eq:hess-S-lower}, since $\frac{24}{31} < 1$, there exists a threshold $r_*(n) \ge \max\{r_1(n), \sqrt{5n}, 2\}$ such that $\frac{d^2}{dt^2}\big|_{t=0} P_r(u(t)) > 0$ for every $u_0 \in B_\rho(u_n)$, every unit tangent $v$, and all $r \ge r_*(n)$. Because $B_\rho(u_n)$ is geodesically convex and $\nabla_{S^{n-1}} P_r(u_n) = 0$ by coordinate-permutation symmetry, $u_n$ is the unique global minimizer of $P_r$ on $S_+^{n-1}$ (hence its $2^n$ signed unit normals, representing $2^{n-1}$ distinct hyperplanes, are the unique global maximizers of $A(\cdot, \gamma_n[b])$ on $S^{n-1}$) for all $b \ge b_*(n) := r_*(n)^2/2$.
 \end{proof}
 
 \subsection{Exact Standard-Cube (\texorpdfstring{$r = 1$, $b = 1/2$}{r = 1, b = 1/2}) Dimension Threshold \texorpdfstring{$n = 6$}{n = 6}}
@@ -790,7 +812,11 @@ Comparing with \eqref{eq:hess-S-lower}, since $\frac{24}{31} < 1$, there exists 
 Fix $b = 1/2$, where $M_2(1/2) = 0.721335044224356\ldots$ and $L(1/2) = 0.739384333680278\ldots$.
 \begin{enumerate}[leftmargin=1.8em]
 \item \emph{Finite dimensions $n = 3, \ldots, 12$ (Check~8a).} Using composite trapezoidal integration of $A(u_n, \gamma_n[1/2]) = \frac{\sqrt{n}}{\pi}\int_0^\infty \varphi_{1/2}(t)^n\,dt$ with exact local $C^2$ remainder $|(\varphi_{1/2}^n)''| \le (\frac{n(n-1)}{4} + \frac{n}{3}) U_k^{n-2}$ ($N = 600$ panels on $[0, T_c]$ with $T_c = 24$ for $n \le 4$ and $T_c = 14$ for $n \ge 5$) plus Bonnet's tail $\frac{(2/Z_{1/2})^n}{(n-1) T_c^{n-1}}$, Check~8a certifies the strict enclosures in Table~\ref{tab:r1-crossover}, proving $A(u_n, \gamma_n[1/2]) < M_2(1/2)$ for $n \in \{3, 4, 5\}$ and $A(u_n, \gamma_n[1/2]) > M_2(1/2)$ for $n \in \{6, \ldots, 12\}$.
-\item \emph{All dimensions $n \ge 13$ (Check~8b).} We prove an explicit analytic lower bound for every $n \ge 13$. Set $m_2 := m_2(1/2) = 0.291124\ldots$ and $c_{\mathrm{lo}} := 56/10000$. On $[0, 3/4]$, Taylor's theorem gives $\log\varphi_{1/2}(t) \ge -\frac{1}{2} m_2 t^2 - (\frac{|\kappa_4|}{24} + \frac{9}{16}(\frac{1}{720} + \frac{m_2^3}{16})) t^4 > -\frac{1}{2} m_2 t^2 - c_{\mathrm{lo}} t^4$ (certified in Check~8b), and on $[3/4, 3/2]$, Check~8b certifies $\log\varphi_{1/2}(t) + \frac{1}{2} m_2 t^2 + c_{\mathrm{lo}} t^4 > 0$ on $450$ point-monotonicity panels. Moreover, $\varphi_{1/2}(t) > 0$ on $[3/2, 3]$ (Check~8b), so $\int_{3/2}^3 \varphi_{1/2}(t)^n\,dt \ge 0$, while $|\varphi_{1/2}(t)| \le \rho_{1/2} := 28/100$ on $[3, \infty)$ (from Check~3). Dropping the positive $[3/2, 3]$ integral and using $e^{-n c_{\mathrm{lo}} t^4} \ge 1 - n c_{\mathrm{lo}} t^4$ on $[0, 3/2]$ yields for EVERY $n \ge 13$:
+\item \emph{All dimensions $n \ge 13$ (Check~8b).} We prove an explicit analytic lower bound for every $n \ge 13$. Set $m_2 := m_2(1/2) = 0.291124\ldots$ and $c_{\mathrm{lo}} := 56/10000$. By Taylor's theorem and $m_6(1/2) \le 1$, $\varphi_{1/2}(t) \ge 1 - u$ where $u := \frac{m_2}{2} t^2 - \frac{m_4}{24} t^4 + \frac{1}{720} t^6$. On $[0, 3/4]$ ($t^2 \le 9/16$), $0 \le u \le \frac{m_2}{2} t^2 < \frac{1}{10} < \frac{1}{2}$, so $\log(1 - u) \ge -u - \frac{u^2}{2} - \frac{u^3}{3(1-u)} \ge -u - \frac{u^2}{2} - \frac{u^3}{2} \ge -u - \frac{m_2^2}{8} t^4 - \frac{m_2^3}{16} t^6$, whence
+\[
+\log\varphi_{1/2}(t) \ge -\frac{1}{2} m_2 t^2 - \left(\frac{|\kappa_4|}{24} + \frac{9}{16}\left(\frac{1}{720} + \frac{m_2^3}{16}\right)\right) t^4 > -\frac{1}{2} m_2 t^2 - c_{\mathrm{lo}} t^4
+\]
+(certified in Check~8b). On $[3/4, 3/2]$, Check~8b certifies $\log\varphi_{1/2}(t) + \frac{1}{2} m_2 t^2 + c_{\mathrm{lo}} t^4 > 0$ on $450$ point-monotonicity panels. Moreover, $\varphi_{1/2}(t) > 0$ on $[3/2, 3]$ (Check~8b), so $\int_{3/2}^3 \varphi_{1/2}(t)^n\,dt \ge 0$. On $[3, 7/2]$, Gaussian sub-dominance from Check~3 gives $|\varphi_{1/2}(t)| < G_{1/2}(t) \le e^{-\frac{9}{2} m_2} < 0.271$, while on $[7/2, \infty)$ Check~3 gives $|\varphi_{1/2}(t)| < 0.26$; thus Check~8b certifies $|\varphi_{1/2}(t)| \le \rho_{1/2} := 28/100$ on all of $[3, \infty)$. Dropping the positive $[3/2, 3]$ integral and using $e^{-n c_{\mathrm{lo}} t^4} \ge 1 - n c_{\mathrm{lo}} t^4$ on $[0, 3/2]$ yields for EVERY $n \ge 13$:
 \begin{align*}
 A(u_n, \gamma_n[1/2]) &\ge \frac{\sqrt{n}}{\pi}\int_0^{3/2} e^{-\frac{n}{2} m_2 t^2}(1 - n c_{\mathrm{lo}} t^4)\,dt - \frac{\sqrt{n}}{\pi}\int_3^\infty |\varphi_{1/2}(t)|^n\,dt \\
 &\ge L(1/2)\!\left(1 - \frac{3 c_{\mathrm{lo}}}{n m_2^2}\right) - \frac{\sqrt{n}}{\pi}\frac{e^{-\frac{9}{8} n m_2}}{\frac{3}{2} n m_2} - \frac{\sqrt{n}}{\pi}\,\rho_{1/2}^{n-2}\,\frac{4}{3 Z_{1/2}^2}.
@@ -830,13 +856,38 @@ Every numerical enclosure, continuum box decomposition, and algebraic identity i
 \item \textbf{Layer 1 (\texttt{verify/verify\_zero\_float.py}):} A self-auditing zero-float verifier using FLINT-Arb (\texttt{arb}/\texttt{acb} at $30$ decimal digits) and exact \texttt{fractions.Fraction} arithmetic. Its AST self-audit guarantees \texttt{AST\_AUDIT=(0,0,0)} (zero float literals, zero \texttt{float}/\texttt{complex} casts, zero floating-point math imports). It executes Checks~1 through~11 in $\approx 105\,\mathrm{s}$ (certifying $\lambda_0, r_0$, BGMN improvement, Gaussian sub-dominance on $[0, 5]$, universal $b \ge 5$ and $p \ge 14$ analytic bounds, continuum boxes for $\Psi_b(p) \le \max\{M_2, L\}$, continuum boxes for Hubbard-Stratonovich, tiny-corner Cases~A, B, and~C on both $[0, \lambda_0]$ and $[\lambda_0, 11/50]$, the $r=1$ dimension threshold $n = 6$ for all $n \ge 2$, and cusp slopes at $u_2$).
 \item \textbf{Layer 2 (\texttt{verify/hp\_check.py}):} Independent 50-digit \texttt{mpmath} cross-check verifying $\lambda_0, r_0$, BGMN ratio, direct moment integration of $\kappa_4(X^{(b)})$, ODE vs.\ quadrature vs.\ complex-$\erf$ representations of $\varphi_b$, $A(u_n,\gamma_n[1/2])$ for $n = 3, \ldots, 12$, crossover curve $b_c(3), \ldots, b_c(10)$, real-space finite-difference cusp slopes at $u_2$, and real-space 3D tangential Hessian $\mu(3, b)$ (\texttt{HP\_ALL\_PASS}).
 \item \textbf{Layer 3 (\texttt{tests/test\_gaussian\_cube.py}):} Seven \texttt{pytest -W error} unit tests including adversarial negative controls (subcritical $b < \lambda_0 \implies M_2(b) > L(b)$, standard-cube $n \le 5 \implies A(u_n) < M_2$ vs.\ $n \ge 6 \implies A(u_n) > M_2$, cusp local maximality of $u_2$ inside the supercritical regime, random directions testing $1/Z_b < A(u) \le \max\{M_2, L\}$, and the zero-float AST audit).
-\item \textbf{Layer 4 (\texttt{lean/GaussianCubeSections.lean}):} Constructive Lean~4.36.0 \texttt{Init}-only formalization (zero Mathlib, \texttt{-DwarningAsError=true}, zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}) proving $21$ theorems covering the cleared-denominator platykurticity identity, large-$b$ threshold contraction \eqref{eq:large-b-R2}, large-$b$ Hubbard-Stratonovich contraction \eqref{eq:hs-b2}, Bonferroni quadratic-form bound \eqref{eq:bonf-quad} and exponent separation $\frac{n}{2(n-1)} \le \frac{3}{4} < 1$, 2D completion of the square, Sign-Change Weighting core, large-$b$ $\sin$-Gaussian exponent, and exact rational witnesses. Every theorem is audited by \texttt{AuditAxioms.lean} to use only axioms in $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}).
+\item \textbf{Layer 4 (\texttt{lean/GaussianCubeSections.lean}):} Constructive Lean~4.36.0 \texttt{Init}-only formalization (zero Mathlib, \texttt{-DwarningAsError=true}, zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}) proving $21$ exact integer (\texttt{Int}) and cleared-denominator rational algebraic kernel theorems: the platykurticity identity and Wallis-series sign bounds, the large-$b$ threshold contraction \eqref{eq:large-b-R2}, the Hubbard-Stratonovich contraction \eqref{eq:hs-b2}, the Bonferroni quadratic-form bound \eqref{eq:bonf-quad} and exponent separation $\frac{n}{2(n-1)} \le \frac{3}{4} < 1$, 2D completion of the square, the abstract Sign-Change Weighting core, the large-$b$ $\sin$-Gaussian exponent, and $7$ exact rational witnesses. (Real-analytic and transcendental estimates are certified by Layers~1 and~2 rather than Lean.) Every theorem is audited by \texttt{AuditAxioms.lean} to use only axioms in $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}).
 \item \textbf{Layer 5 (\texttt{paper/main.tex}, \texttt{paper/main.pdf}):} This manuscript, compiled with zero warnings and zero overfull or underfull boxes.
 \end{enumerate}
 
+Table~\ref{tab:partition} documents the complete partition of every compact and unbounded parameter domain certified in Layer~1 (\texttt{verify/verify\_zero\_float.py}).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Complete partition of parameter domains, certification mechanisms, box counts, and verified margins in Layer~1 (\texttt{verify/verify\_zero\_float.py}, \texttt{AST\_AUDIT=(0,0,0)}).}\label{tab:partition}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Check & Domain & Mechanism & Boxes / Margin \\
+\midrule
+1 & $b \in [0, \infty)$ & Monotonicity + \eqref{eq:large-b-R2} & $100$ ivs; $\lambda_0 \pm 3.7\times 10^{-28}$ \\
+2 & $r=1$, $n \ge 3$ & Direct $n \le 20$ + concavity & $1.85336 < 1.90876 \le f(n)$ \\
+3 & $[\lambda_0, 5] \times [0, \infty)$ & Sub-dom.\ + Bonnet tail & $485$ ivs; $\rho_1 = 0.26$, $\rho_2 = 0.18$ \\
+4 & $b \ge 5$ or $p \ge 14$ & Analytic Parseval + platykurt.\ & $\Psi \le 0.488$, $\mathrm{HS} \le 0.588$ \\
+5a & $[\lambda_0, 0.22]\times[2, 2.3]$, $[0.22, 0.3]\times[2, 2.15]$ & $\partial_p\Psi_b < 0$ (exact endpoint) & $15$ boxes; $\le -4.41\times 10^{-4}$ \\
+5b-A/B & $[\lambda_0, 0.3]\times[\cdot, 4]$, $[0.3, 2]\times[2, 4]$ & Parseval + $C^2$ trapezoid & $1570$ boxes; $\ge 3.45\times 10^{-8}$ \\
+5b-C/D & $[\lambda_0, 2]\times[4, 14]$, $[2, 5]\times[2, 14]$ & Deficit vs.\ 2nd-IBP tail & $163$ boxes (total $1733$) \\
+6 & $[\lambda_0, 5] \times [1, 14]$, $s \ge 1/2$ & Interval Riemann (no $C^2$) & $167$ boxes; $62+12$ $\Phi_\infty$ ivs \\
+7a-c & $[\lambda_0, 0.22] \times (0.5, 0.503)$ & Cases A, B, C & A: $0.689 < 0.709$; C: $2.53\times$ \\
+8a-c & $b = 1/2$ ($n \ge 2$); $b_c(3..10)$ & $C^2$ trap + analytic $n \ge 13$ & $n \ge 13 \ge 0.7252 > 0.7213$ \\
+11a-d & $b \in [0, 0.19627]$, all $p, s$ & Self-contained subcritical & A: $0.689 < 0.707$; C: $2.33\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Concluding Remarks}
 
-Theorem~\ref{thm:main-upper} completely settles the sharp dimension-free upper bound for central Gaussian hyperplane sections of $r B_\infty^n$ across the entire radius range $r \ge 0$, closing the supercritical gap $r > r_0$ left open since Barthe, Gu\'edon, Mendelson, and Naor \cite{BGMN2005}, Zvavitch \cite{Zvavitch2008,AIM2008}, and K\"onig and Koldobsky \cite{KonigKoldobsky2013}. Theorem~\ref{thm:phase} further reveals why the finite-dimension maximizer problem exhibits such rich geometry: because $u_2$ retains a strictly negative cusp slope for every $b \ge 0$, the global maximizer jumps discontinuously across a first-order phase boundary from $u_2$ to $u_n$ (passing through $r = 1$ precisely between $n = 5$ and $n = 6$), while for every fixed $n \ge 3$ the main diagonal $u_n$ becomes the unique global maximizer for all sufficiently large $b \ge b_0(n)$. Determining whether any intermediate support maximizer $u_k$ ($3 \le k \le n-1$) ever strictly beats both $u_2$ and $u_n$ along the finite-$n$ crossover curve $b \approx b_c(n)$ for large $n$ remains an intriguing fine-structure question.
+Theorem~\ref{thm:main-upper} determines the sharp dimension-free upper bound for central Gaussian hyperplane sections of $r B_\infty^n$ across all radii $r \ge 0$ and all dimensions $n \ge 2$, settling the dimension-free upper bound question arising from Barthe, Gu\'edon, Mendelson, and Naor \cite{BGMN2005}, Zvavitch \cite{Zvavitch2008,AIM2008}, and K\"onig and Koldobsky \cite{KonigKoldobsky2013}. Theorem~\ref{thm:phase} further elucidates the phase-transition geometry: because $u_2$ retains a strictly negative cusp slope uniformly on compact $b$-intervals, no continuous bifurcation occurs from $u_2$; along the main diagonal $u_n$, the crossing through $r = 1$ occurs precisely between $n = 5$ and $n = 6$; and for every fixed $n \ge 3$, $u_n$ becomes the unique global maximizer for all sufficiently large $b \ge b_*(n)$. Determining exact finite-$n$ global maximizers at intermediate supercritical radii $b \in (\lambda_0, b_*(n))$ (in particular, whether any intermediate support direction $u_k$, $3 \le k \le n-1$, ever beats both $u_2$ and $u_n$) remains an intriguing open problem.
 
 \begin{thebibliography}{99}
 

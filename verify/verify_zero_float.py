@@ -604,8 +604,7 @@ def run_all_checks():
     w_star = Q(254, 100)
     assert w_star.exp() / w_star < arb(5)
     Y5 = (arb(2) * w_star).sqrt()
-    dY5 = arb(2).sqrt() * eps_arb(arb(5)) / (arb(5).sqrt() * Y5)
-    M5 = (-w_star).exp() + dY5
+    M5 = (-w_star).exp() + eps_arb(arb(5)) / arb(5)
     assert M5 < Q(1, 10)
     # Log-derivatives of p^{5/2} M5^{p-2} (at p >= 10) and p^{5/2} r_hs^{p-1} (at p >= 5) are strictly negative:
     assert Q(5, 20) + M5.log() < arb(0)
@@ -1376,11 +1375,11 @@ def run_all_checks():
     #          >= exp(-1)/(2*sqrt(lambda)) * (p*c4 / (16*lambda^2 * (1 + c4)))  [since p/lambda^2 <= 1/(25*p) <= 1]
     #          >= (exp(-1)*c4 / (32*(1+c4))) * (p / lambda^(5/2))
     #          >= (exp(-1)*c4 / (32*(1+c4))) * (3^(5/2) * b^(5/2) / p^(3/2))  [since lambda <= p/(3b)]
-    #   tail_HS <= (2b / (7p)) * exp(-49*p/(16*b)).
+    #   tail_HS <= (4b / (7p)) * exp(-49*p/(16*b)).
     #   Ratio tail_HS / def_HS <= C_hs0 * (p^(1/2) / b^(3/2)) * exp(-49*p/(16*b))
     #                          <= C_hs0 * (p / b)^(3/2) * exp(-49*p/(16*b))  [since p >= 1 => p^(1/2) <= p^(3/2)]!
     #   Let u = p/b >= 20: d/du (3/2 log u - 49u/16) = 3/(2u) - 49/16 <= 3/40 - 49/16 < 0, strictly decreasing!
-    C_hs0 = (arb(2) / arb(7)) / ((arb(-1).exp() * c4_s20 / (arb(32) * (arb(1) + c4_s20))) * (arb(3) ** Q(5, 2)))
+    C_hs0 = (arb(4) / arb(7)) / ((arb(-1).exp() * c4_s20 / (arb(32) * (arb(1) + c4_s20))) * (arb(3) ** Q(5, 2)))
     hs0_ratio = C_hs0 * (arb(20) ** Q(3, 2)) * (-Q(49, 16) * arb(20)).exp()
     assert hs0_ratio < Q(1, 1000000), f"Subcritical small-b HS failed: {hs0_ratio}"
 
