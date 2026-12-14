@@ -45,53 +45,94 @@ def ball_i(lo_num, hi_num, den):
 # Core truncated-Gaussian functions on [-1, 1] with weight e^{-b x^2}
 # ---------------------------------------------------------------------------
 
+def _series_moment_int(b, j, N=26):
+    """
+    Rigorous Arb enclosure of I_j(b) = int_{-1}^1 s^{2j} exp(-b s^2) ds
+    = 2 * sum_{k=0}^inf (-b)^k / (k! * (2k + 2j + 1)) for all b >= 0 with b_max <= 1/2.
+    Remainder magnitude is bounded by 2 * b_max^N / (N! * (2N + 2j + 1)).
+    """
+    acc = arb(0)
+    b_pow = arb(1)
+    fact = 1
+    for k in range(N):
+        term = b_pow / arb(fact * (2 * k + 2 * j + 1))
+        if k % 2 == 1:
+            acc -= term
+        else:
+            acc += term
+        b_pow = b_pow * b
+        fact *= (k + 1)
+    b_hi = abs(b).upper()
+    rem = arb(2) * (b_hi ** N) / arb(fact * (2 * N + 2 * j + 1))
+    return arb(2) * acc + (-rem).union(rem)
+
+
 def Z2_arb(b):
-    """Z_b = int_{-1}^1 exp(-b s^2) ds = sqrt(pi/b) * erf(sqrt(b))."""
+    """Z_b = int_{-1}^1 exp(-b s^2) ds = sqrt(pi/b) * erf(sqrt(b)). Smooth at b=0."""
+    if b.upper() <= Q(1, 4):
+        return _series_moment_int(b, 0)
     sb = b.sqrt()
     return (arb.pi() / b).sqrt() * sb.erf()
 
 
 def eps_arb(b):
-    """eps(b) = 2 * exp(-b) / Z_b = 2 * sqrt(b) * exp(-b) / (sqrt(pi) * erf(sqrt(b)))."""
+    """eps(b) = 2 * exp(-b) / Z_b. Smooth at b=0."""
+    if b.upper() <= Q(1, 4):
+        return arb(2) * (-b).exp() / _series_moment_int(b, 0)
     sb = b.sqrt()
     return arb(2) * sb * (-b).exp() / (arb.pi().sqrt() * sb.erf())
 
 
 def m2_arb(b):
-    """Second moment sigma^2(b) = E[(X^(b))^2] = (1 - eps(b)) / (2b)."""
+    """Second moment sigma^2(b) = E[(X^(b))^2] = (1 - eps(b)) / (2b). Smooth at b=0."""
+    if b.upper() <= Q(1, 4):
+        return _series_moment_int(b, 1) / _series_moment_int(b, 0)
     return (arb(1) - eps_arb(b)) / (arb(2) * b)
 
 
+def m4_arb(b):
+    """Fourth moment E[(X^(b))^4] = (3 m_2(b) - eps(b)) / (2b). Smooth at b=0."""
+    if b.upper() <= Q(1, 4):
+        return _series_moment_int(b, 2) / _series_moment_int(b, 0)
+    e = eps_arb(b)
+    m2 = (arb(1) - e) / (arb(2) * b)
+    return (arb(3) * m2 - e) / (arb(2) * b)
+
+
 def k4_arb(b):
-    """Fourth cumulant kappa_4(X^(b)) = eps(b) * (3 - 2b - 3 eps(b)) / (4 b^2)."""
+    """Fourth cumulant kappa_4(X^(b)) = m_4(b) - 3 m_2(b)^2. Smooth at b=0."""
+    if b.upper() <= Q(1, 4):
+        m2 = m2_arb(b)
+        return m4_arb(b) - arb(3) * m2 * m2
     e = eps_arb(b)
     return e * (arb(3) - arb(2) * b - arb(3) * e) / (arb(4) * b * b)
 
 
 def M2_arb(b):
-    """Two-coordinate diagonal value A(u_2, gamma_n[b])."""
+    """Two-coordinate diagonal value A(u_2, gamma_n[b]) = sqrt(2)*Z_{2b}/Z_b^2. Smooth at b=0."""
+    if b.upper() <= Q(1, 4):
+        Z1 = _series_moment_int(b, 0)
+        Z2 = _series_moment_int(arb(2) * b, 0)
+        return arb(2).sqrt() * Z2 / (Z1 * Z1)
     sb = b.sqrt()
     s2b = (arb(2) * b).sqrt()
     return (b / arb.pi()).sqrt() * s2b.erf() / (sb.erf() ** 2)
 
 
 def L_arb(b):
-    """Asymptotic main-diagonal limit L(b) = 1 / sqrt(2 pi sigma^2(b))."""
+    """Asymptotic main-diagonal limit L(b) = 1 / sqrt(2 pi sigma^2(b)). Smooth at b=0."""
+    if b.upper() <= Q(1, 4):
+        return arb(1) / (arb(2) * arb.pi() * m2_arb(b)).sqrt()
     return (b / arb.pi()).sqrt() / (arb(1) - eps_arb(b)).sqrt()
 
 
 def R_arb(b):
-    """Ratio R(b) = M_2(b) / L(b) = erf(sqrt(2b)) * sqrt(1 - eps(b)) / erf(sqrt(b))^2."""
+    """Ratio R(b) = M_2(b) / L(b)."""
+    if b.upper() <= Q(1, 4):
+        return M2_arb(b) / L_arb(b)
     sb = b.sqrt()
     s2b = (arb(2) * b).sqrt()
     return s2b.erf() * (arb(1) - eps_arb(b)).sqrt() / (sb.erf() ** 2)
-
-
-def m4_arb(b):
-    """Fourth moment E[(X^(b))^4] = (3 m_2(b) - eps(b)) / (2b)."""
-    e = eps_arb(b)
-    m2 = (arb(1) - e) / (arb(2) * b)
-    return (arb(3) * m2 - e) / (arb(2) * b)
 
 
 def dlogR_interval(b0_f, b1_f):
@@ -680,7 +721,7 @@ def run_all_checks():
             return
         if depth >= 10:
             raise AssertionError(f"Failed to certify Psi < L on [{b0},{b1}] x [{p0},{p1}]: {psi_hi} vs {L_lo}")
-        if (b1 - b0) / b0 >= (p1 - p0) / p0:
+        if (b1 - b0) / max(b0, Fraction(1, 10)) >= (p1 - p0) / p0:
             bm = (b0 + b1) / 2
             certify_psi_rect(b0, bm, p0, p1, depth + 1)
             certify_psi_rect(bm, b1, p0, p1, depth + 1)
@@ -787,7 +828,7 @@ def run_all_checks():
         # Tail on [T_far, inf): min of Bonnet, ODE-Bonnet, and exact 2nd-IBP bound (for b >= 1/2):
         #   |phi_b(t)| <= A/t + B/t^2 with A = eps(b_lo), B = 4*sqrt(2*b_hi/e) / Z(b_hi).
         tail_bon = ((arb(2) / Z_min) ** p_lo) / ((p_lo - arb(1)) * (T_far ** (p_lo - arb(1))))
-        rho_ode = min(arb(1), (-(T_far ** 2) / (arb(4) * b_hi)).exp() + eps_arb(b_lo).upper() / b_lo)
+        rho_ode = arb(1) if b0 == Fraction(0, 1) else min(arb(1), (-(T_far ** 2) / (arb(4) * b_hi)).exp() + eps_arb(b_lo).upper() / b_lo)
         tail_best = tail_bon
         if b0 >= Fraction(1, 2):
             A_ibp = eps_arb(b_lo).upper()
@@ -812,7 +853,7 @@ def run_all_checks():
             return
         if depth >= 8:
             raise AssertionError(f"Deficit check failed on [{b0},{b1}] x [{p0},{p1}]: lhs={lhs_lo} vs rhs+ext={rhs_hi + extra}")
-        if (b1 - b0) / b0 >= (p1 - p0) / p0:
+        if (b1 - b0) / max(b0, Fraction(1, 10)) >= (p1 - p0) / p0:
             bm = (b0 + b1) / 2
             certify_deficit_rect(b0, bm, p0, p1, w0_q, extra_margin_fn, depth + 1)
             certify_deficit_rect(bm, b1, p0, p1, w0_q, extra_margin_fn, depth + 1)
@@ -958,7 +999,7 @@ def run_all_checks():
             return
         if depth >= 8:
             raise AssertionError(f"HS sign-change failed on [{b0},{b1}] x [{p0},{p1}]: lhs={lhs_lo} vs rhs={rhs_hi}")
-        if (b1 - b0) / b0 >= (p1 - p0) / p0:
+        if (b1 - b0) / max(b0, Fraction(1, 10)) >= (p1 - p0) / p0:
             bm = (b0 + b1) / 2
             certify_hs_signchange(b0, bm, p0, p1, w0_q, depth + 1)
             certify_hs_signchange(bm, b1, p0, p1, w0_q, depth + 1)
@@ -1064,7 +1105,7 @@ def run_all_checks():
             return
         if depth >= 10:
             raise AssertionError(f"Case B failed on [{b0},{b1}] x [{p0},{p1}]: {psi_hi} vs {rhs}")
-        if (b1 - b0) / b0 >= (p1 - p0) / p0:
+        if (b1 - b0) / max(b0, Fraction(1, 10)) >= (p1 - p0) / p0:
             bm = (b0 + b1) / 2
             certify_caseB_psi(b0, bm, p0, p1, depth + 1)
             certify_caseB_psi(bm, b1, p0, p1, depth + 1)
@@ -1224,6 +1265,227 @@ def run_all_checks():
         slope_u3 = -arb(2) * (-arb(2) * b_pt).exp() * (arb(1) - (-b_pt).exp()) / (b_pt * (Z2_arb(b_pt) ** 3))
         assert slope_u3 < arb(0)
     print("[CHECK 9 PASS] Cusp slopes at u_2 strictly negative for all tested b > 0!", flush=True)
+
+    # === CHECK 11: Self-Contained Subcritical Closure on [0, lambda_0] ===
+    # Certifies A(u, gamma_n[b]) <= M_2(b) for ALL b in [0, lambda_0], ALL n >= 2, ALL u in S^{n-1}
+    # (eliminating any external dependency for Theorem 1.1(ii)!).
+    b_sub_hi = Fraction(19627, 100000)  # strictly > lambda_0 (overlap with Check 5-7)
+    # 11a. Sub-dominance |phi_b(t)| < G_b(t) on (0, 7/2], |phi_b(t)| < 26/100 on [7/2, inf), |k4|/m2^3 > 1 on [0, b_sub_hi]
+    for i in range(20):
+        b0_s = Fraction(i, 20) * b_sub_hi
+        b1_s = Fraction(i + 1, 20) * b_sub_hi
+        B_s = ball_q(b0_s, b1_s)
+        assert (-k4_arb(B_s)) / (m2_arb(B_s) ** 3) > arb(1), f"Subcritical k4/m2^3 failed on [{b0_s},{b1_s}]"
+        m2_s_hi = m2_arb(Qf(b0_s)).upper()
+        for j in range(64):
+            t0_s = Fraction(7, 5) + Fraction(j, 40)
+            t1_s = Fraction(7, 5) + Fraction(j + 1, 40)
+            G_l = (-Q(1, 2) * m2_s_hi * (Qf(t1_s) ** 2)).exp()
+            phi_u = phi_ball(Qf(b1_s), Qf(t0_s), M=10).upper()
+            assert phi_u < G_l and phi_ball(Qf(b0_s), Qf(t1_s), M=10).lower() > arb(0), f"Subcritical subdom failed at [{b0_s},{b1_s}] x [{t0_s},{t1_s}]"
+        for j in range(10):
+            t0_s = Fraction(3, 1) + Fraction(j, 20)
+            t1_s = Fraction(3, 1) + Fraction(j + 1, 20)
+            G_l = (-Q(1, 2) * m2_s_hi * (Qf(t1_s) ** 2)).exp()
+            assert abs_phi_upper(B_s, ball_q(t0_s, t1_s), M=12) < G_l, f"Subcritical [3,3.5] failed at [{b0_s},{b1_s}] x [{t0_s},{t1_s}]"
+        for j in range(45):
+            t0_s = Fraction(7, 2) + Fraction(j, 10)
+            t1_s = Fraction(7, 2) + Fraction(j + 1, 10)
+            assert abs_phi_upper(B_s, ball_q(t0_s, t1_s), M=12) < Q(26, 100)
+        assert arb(2) / (Z2_arb(Qf(b1_s)).lower() * arb(8)) < Q(26, 100)
+
+    # 11b. Subcritical Core (s <= 1/2):
+    # - Large-p (p >= 14): Psi_b(p) < L(b) <= M_2(b) on [0, b_sub_hi]
+    k4_sub_lo = (-k4_arb(Qf(b_sub_hi))).lower()
+    m2_sub_hi = m2_arb(arb(0)).upper()
+    m2_sub_lo = m2_arb(Qf(b_sub_hi)).lower()
+    Z_sub_lo = Z2_arb(Qf(b_sub_hi)).lower()
+    c4_sub = k4_sub_lo / arb(48)
+    p14 = arb(14)
+    assert p14 * m2_sub_lo > arb(1)
+    x14_sub = c4_sub / (arb(16) * p14 * (m2_sub_hi ** 2))
+    def14_sub = (-Q(1, 2)).exp() / (arb(2) * (p14 * m2_sub_hi).sqrt()) * (x14_sub / (arb(1) + x14_sub))
+    tail14_sub = (Q(26, 100) ** arb(12)) * arb(4) / (Q(7, 2) * (Z_sub_lo ** 2))
+    assert tail14_sub < def14_sub, f"Subcritical large-p failed: {tail14_sub} vs {def14_sub}"
+
+    # - Corner derivative dPsi/dp < 0 on [0, b_sub_hi] x [2, 23/10] => Psi_b(p) <= Psi_b(2) = M_2(b)
+    sub_dp_max = arb(-1000)
+    def certify_sub_dpsi(b0, b1, p0, p1, depth=0):
+        nonlocal sub_dp_max
+        B_iv = ball_q(b0, b1)
+        P_iv = ball_q(p0, p1)
+        try:
+            val = dPsi_dp_upper_box(B_iv, P_iv, arb(10), 400, M_s=10)
+        except AssertionError:
+            val = arb(1)
+        if val < -Q(44, 100000):
+            if val > sub_dp_max:
+                sub_dp_max = val
+            return
+        if depth >= 6:
+            raise AssertionError(f"Subcritical dPsi/dp failed on [{b0},{b1}] x [{p0},{p1}]: {val}")
+        if (b1 - b0) >= (p1 - p0) / 3:
+            bm = (b0 + b1) / 2
+            certify_sub_dpsi(b0, bm, p0, p1, depth + 1)
+            certify_sub_dpsi(bm, b1, p0, p1, depth + 1)
+        else:
+            pm = (p0 + p1) / 2
+            certify_sub_dpsi(b0, b1, p0, pm, depth + 1)
+            certify_sub_dpsi(b0, b1, pm, p1, depth + 1)
+
+    certify_sub_dpsi(Fraction(0, 1), b_sub_hi, Fraction(2, 1), Fraction(23, 10))
+    # - Compact rectangle [0, b_sub_hi] x [23/10, 4]: certify Psi_b(p) < M_2(b) * eta_s^{p/4} < M_2(b)
+    #   (covers BOTH Core s <= 1/2 AND Tiny-Corner Case B on [23/10, 4]!)
+    def certify_sub_psi_M2(b0, b1, p0, p1, depth=0):
+        p_hi = Qf(p1)
+        rhs_lo = M2_arb(Qf(b0)).lower() * (fac_s ** (p_hi / arb(4)))
+        B_iv = ball_q(b0, b1)
+        T_c_s = arb(18) if p0 < Fraction(5, 2) else arb(14)
+        N_p_s = 160 if p0 < Fraction(5, 2) else 120
+        if psi_upper_box(B_iv, Qf(p0), p_hi, T_c_s, N_p_s, M_s=10, target_hi=rhs_lo) < rhs_lo:
+            return
+        if depth >= 10:
+            raise AssertionError(f"Subcritical Psi < M2*eta failed on [{b0},{b1}] x [{p0},{p1}]")
+        if (b1 - b0) / max(b0, Fraction(1, 10)) >= (p1 - p0) / p0:
+            bm = (b0 + b1) / 2
+            certify_sub_psi_M2(b0, bm, p0, p1, depth + 1)
+            certify_sub_psi_M2(bm, b1, p0, p1, depth + 1)
+        else:
+            pm = (p0 + p1) / 2
+            certify_sub_psi_M2(b0, b1, p0, pm, depth + 1)
+            certify_sub_psi_M2(b0, b1, pm, p1, depth + 1)
+
+    for p0_f, p1_f in [(Fraction(23, 10), Fraction(27, 10)), (Fraction(27, 10), Fraction(4, 1))]:
+        certify_sub_psi_M2(Fraction(0, 1), b_sub_hi, p0_f, p1_f)
+    certify_deficit_rect(Fraction(0, 1), b_sub_hi, Fraction(4, 1), Fraction(14, 1), Fraction(7, 2))
+
+    # 11c. Subcritical Dominant-Coordinate HS on (0, b_sub_hi] x [503/1000, 1):
+    # - Analytic (0, 1/20] for ALL p >= 1:
+    #   On (0, 1/20], alpha_0 = 1/(4b), tilde_alpha = 1/(4b) + m_2/2 <= 1/(3b), p*tilde_alpha >= 5 > 1.
+    #   Deficit on [1/(2*sqrt(p*tilde_alpha)), 1/sqrt(p*tilde_alpha)] >= exp(-1)/(2*sqrt(p*tilde_alpha)) * (p*c4/(16*(p*tilde_alpha)^2)) / (1 + c4/(16*p*tilde_alpha^2))
+    #   >= (c4*exp(-1)/(32*(1/3)^(5/2)*(1 + c4))) * (b/p)^(3/2) * (1/p) ... wait, let u = p/b >= 20:
+    #   ratio tail/def <= (2/(7*c_def)) * sqrt(p/b) * exp(-49*p/(16*b)), decreasing in u = p/b >= 20!
+    c4_s20 = (-k4_arb(Q(1, 20))).lower() / arb(48)
+    assert Q(1, 4) + m2_arb(arb(0)).upper() * Q(1, 40) < Q(1, 3)  # tilde_alpha <= 1/(3b) on (0, 1/20]
+    # Exact deficit lower bound at u = p/b >= 20 (using p >= 1):
+    # def_HS >= exp(-1)/(2*sqrt(u/3)) * (c4_s20 / (16*(u/3)^2 * (1 + c4_s20/20))) * (1/p)
+    # tail_HS <= (2 / (7 * u)) * exp(-49*u/16) * (1/p) ... Wait: tail = (2b/(7p)) exp(-49p/(16b)) = (2/(7u)) exp(-49u/16)!
+    # While def_HS has factor p*c4 / (p*tilde_alpha)^2 = c4 / (p * tilde_alpha^2) >= (9*c4 / (u^2)) * (1/b)?
+    # Check cleanly: set lambda = p*tilde_alpha >= p/(4b) >= 5. Then:
+    #   def_HS >= exp(-1)/(2*sqrt(lambda)) * (p*c4/(16*lambda^2)) / (1 + p*c4/(16*lambda^2))
+    #          >= exp(-1)/(2*sqrt(lambda)) * (p*c4 / (16*lambda^2 * (1 + c4)))  [since p/lambda^2 <= 1/(25*p) <= 1]
+    #          >= (exp(-1)*c4 / (32*(1+c4))) * (p / lambda^(5/2))
+    #          >= (exp(-1)*c4 / (32*(1+c4))) * (3^(5/2) * b^(5/2) / p^(3/2))  [since lambda <= p/(3b)]
+    #   tail_HS <= (2b / (7p)) * exp(-49*p/(16*b)).
+    #   Ratio tail_HS / def_HS <= C_hs0 * (p^(1/2) / b^(3/2)) * exp(-49*p/(16*b))
+    #                          <= C_hs0 * (p / b)^(3/2) * exp(-49*p/(16*b))  [since p >= 1 => p^(1/2) <= p^(3/2)]!
+    #   Let u = p/b >= 20: d/du (3/2 log u - 49u/16) = 3/(2u) - 49/16 <= 3/40 - 49/16 < 0, strictly decreasing!
+    C_hs0 = (arb(2) / arb(7)) / ((arb(-1).exp() * c4_s20 / (arb(32) * (arb(1) + c4_s20))) * (arb(3) ** Q(5, 2)))
+    hs0_ratio = C_hs0 * (arb(20) ** Q(3, 2)) * (-Q(49, 16) * arb(20)).exp()
+    assert hs0_ratio < Q(1, 1000000), f"Subcritical small-b HS failed: {hs0_ratio}"
+
+    # - [1/20, b_sub_hi] x [1, 14] via certify_hs_signchange + large-p p >= 14:
+    alpha0_sub_lo = arb(1) / (arb(4) * Qf(b_sub_hi))
+    m2t_sub_hi = m2_arb(Q(1, 20)).upper() + arb(1) / (arb(2) * Q(1, 20))
+    m2t_sub_lo = m2_arb(Qf(b_sub_hi)).lower() + arb(1) / (arb(2) * Qf(b_sub_hi))
+    assert p14 * m2t_sub_lo > arb(1)
+    x14_hs_sub = c4_sub / (arb(16) * p14 * (m2t_sub_hi ** 2))
+    def14_hs_sub = (-Q(1, 2)).exp() / (arb(2) * (p14 * m2t_sub_hi).sqrt()) * (x14_hs_sub / (arb(1) + x14_hs_sub))
+    tail14_hs_sub = (-p14 * alpha0_sub_lo * (Q(7, 2) ** 2)).exp() * tail14_sub
+    assert tail14_hs_sub < def14_hs_sub
+    for p0_f, p1_f in [(Fraction(1, 1), Fraction(2, 1)), (Fraction(2, 1), Fraction(4, 1)), (Fraction(4, 1), Fraction(8, 1)), (Fraction(8, 1), Fraction(14, 1))]:
+        certify_hs_signchange(Fraction(1, 20), b_sub_hi, p0_f, p1_f, Fraction(7, 2))
+
+    # - Phi_{b, 503/1000}(inf) < M_2(b) on [0, b_sub_hi]:
+    #   Since Z_b and eps(b) are strictly decreasing and M_2(b) is strictly increasing:
+    #   on [b0, b1], Phi(inf) <= 1 / (Z(b1) * sqrt(1 - (497/1000)*eps(b0))) < M_2(b0)!
+    for i in range(200):
+        b0_s = Fraction(i, 200) * b_sub_hi
+        b1_s = Fraction(i + 1, 200) * b_sub_hi
+        phi_inf_hi = arb(1) / (Z2_arb(Qf(b1_s)).lower() * (arb(1) - Q(497, 1000) * eps_arb(Qf(b0_s)).upper()).sqrt())
+        assert phi_inf_hi < M2_arb(Qf(b0_s)).lower(), f"Subcritical Phi_inf < M2 failed on [{b0_s},{b1_s}]"
+
+    # 11d. Subcritical Tiny Corner [0, b_sub_hi] x (1/2, 503/1000): Cases A, B, C (< M_2(b))
+    M2_sub_lo = M2_arb(arb(0)).lower()
+    M2_sub_hi = M2_arb(Qf(b_sub_hi)).upper()
+    L_sub_hi = L_arb(Qf(b_sub_hi)).upper()
+    # Case A (v_max^2 <= 1/20):
+    EhG_sub_hi = arb(0)
+    for k_a in range(20):
+        b0_a = Fraction(k_a, 20) * b_sub_hi
+        b1_a = Fraction(k_a + 1, 20) * b_sub_hi
+        B_a = ball_q(b0_a, b1_a)
+        m2_a = m2_arb(Qf(b1_a)).lower().union(m2_arb(Qf(b0_a)).upper())
+        Z_a = Z2_arb(Qf(b1_a)).lower().union(Z2_arb(Qf(b0_a)).upper())
+        R_t = (S_tiny / (arb(1) - S_tiny)).sqrt()
+        c_e = B_a * (arb(1) - S_tiny) / S_tiny + arb(1) / (arb(2) * m2_a)
+        val_a = (arb(1) / (S_tiny.sqrt() * Z_a * (arb(2) * m2_a * c_e).sqrt()) * (R_t * c_e.sqrt()).erf()).upper()
+        if val_a > EhG_sub_hi:
+            EhG_sub_hi = val_a
+    # Certify G_b(t) - phi_b(t) < C4_sub * t^4 on [0, b_sub_hi] x [0, 7/2] with C4_sub = 9/1000:
+    # Exact upper bound on |k4(b)| on [0, b_sub_hi]: split into 20 intervals for tight Arb enclosure
+    neg_k4_sub_hi = arb(0)
+    for i_k in range(20):
+        B_k = ball_q(Fraction(i_k, 20) * b_sub_hi, Fraction(i_k + 1, 20) * b_sub_hi)
+        v_k = (-k4_arb(B_k)).upper()
+        if v_k > neg_k4_sub_hi:
+            neg_k4_sub_hi = v_k
+    assert neg_k4_sub_hi / arb(24) + Q(1, 720) < Q(9, 1000)
+    for i in range(10):
+        b0_s = Fraction(i, 10) * b_sub_hi
+        b1_s = Fraction(i + 1, 10) * b_sub_hi
+        m2_s_lo = m2_arb(Qf(b1_s)).lower()
+        for j in range(200):
+            t0_s = Fraction(1, 1) + Fraction(j, 100)
+            t1_s = Fraction(1, 1) + Fraction(j + 1, 100)
+            G_u = (-Q(1, 2) * m2_s_lo * (Qf(t0_s) ** 2)).exp()
+            phi_l = phi_ball(Qf(b0_s), Qf(t1_s), M=10).lower()
+            assert (G_u - phi_l) < Q(9, 1000) * (Qf(t0_s) ** 4)
+        b_mid_s = (Qf(b0_s) + Qf(b1_s)) / arb(2)
+        rad_b_s = (Qf(b1_s) - Qf(b0_s)) / arb(2)
+        for j in range(20):
+            t0_s = Fraction(3, 1) + Fraction(j, 40)
+            t1_s = Fraction(3, 1) + Fraction(j + 1, 40)
+            t_mid_s = (Qf(t0_s) + Qf(t1_s)) / arb(2)
+            G_u = (-Q(1, 2) * m2_s_lo * (Qf(t0_s) ** 2)).exp()
+            phi_l = phi_ball(b_mid_s, t_mid_s, M=10).lower() - Q(1, 2) * (rad_b_s + Q(1, 80))
+            assert (G_u - phi_l) < Q(9, 1000) * (Qf(t0_s) ** 4)
+    err_in_sub = (inv_sqrt_1ms_hi * Q(9, 1000) * Q(1, 20) / arb.pi()) * arb(3) * (arb.pi() / arb(2)).sqrt() / ((m2_sub_lo * Q(19, 20)) ** Q(5, 2))
+    sup_tail_sub = max((-m2_sub_lo * (t_cut_A ** 2) / arb(4)).exp(), Q(26, 100) ** 10)
+    err_tail_sub = inv_sqrt_1ms_hi * (
+        sup_tail_sub.sqrt() * (M2_sub_hi * M2_sub_hi / (arb(2).sqrt() * R_tiny.lower())).sqrt()
+        + (-m2_sub_lo * (t_cut_A ** 2) / arb(2)).exp()
+    )
+    assert EhG_sub_hi + err_in_sub + err_tail_sub < M2_sub_lo, f"Subcritical Case A failed: {EhG_sub_hi + err_in_sub + err_tail_sub} vs {M2_sub_lo}"
+
+    # Case B (v_max^2 in [1/20, 39/40]): Psi_b(p) < M_2(b) * fac_s^{p/4} on [0, b_sub_hi] x [80/39, 40]
+    c_dp_sub = (-sub_dp_max).lower()
+    assert c_dp_sub * Q(2, 39) > M2_sub_hi * (arb(1) - fac_s ** Q(23, 40))
+    # [23/10, 4] already certified by certify_sub_psi_M2 above!
+    # On [4, 40] for b in [0, b_sub_hi], since L(b) <= M_2(b) on [0, lambda_0], certifying
+    # Psi_b(p) < L(b) * fac_s^{p/4} suffices for ALL b in [0, b_sub_hi] (and even on [lam0, b_sub_hi] where L >= M2):
+    certify_deficit_rect(Fraction(0, 1), b_sub_hi, Fraction(4, 1), Fraction(12, 1), Fraction(7, 2), extra_margin_fn=caseB_extra)
+    c4_sub_tay = (k4_sub_lo / arb(24) - (m2_sub_hi ** 3) / arb(48)).lower()
+    assert c4_sub_tay > arb(0)
+    for p_k in range(12, 40):
+        p0_k = arb(p_k)
+        p1_k = arb(p_k + 1)
+        def_lo_k = arb(0)
+        for j in range(40):
+            t0_k = Q(j, 40)
+            t1_k = Q(j + 1, 40)
+            G_lo_k = (-Q(1, 2) * m2_sub_hi * (t1_k ** 2)).exp()
+            x_k = p0_k * c4_sub_tay * (t0_k ** 4)
+            def_lo_k += Q(1, 40) * (G_lo_k ** p1_k) * (x_k / (arb(1) + x_k))
+        tail_hi_k = (Q(26, 100) ** (p0_k - arb(2))) * arb(4) / (Q(7, 2) * (Z_sub_lo ** 2))
+        extra_k = (arb.pi() / p0_k.sqrt()) * L_sub_hi * (arb(1) - fac_s ** (p1_k / arb(4)))
+        assert def_lo_k > tail_hi_k + extra_k, f"Subcritical Case B p in [{p_k},{p_k+1}] failed"
+
+    # Case C (v_max^2 in [39/40, 1]): cusp drop vs radial scaling on [0, b_sub_hi]
+    cusp_sub_drop = (arb(2) * c_geom * (-arb(2) * Qf(b_sub_hi)).exp() / (Z2_arb(arb(0)).upper() ** 2)) * ((m2_sub_lo / arb(3)).sqrt() - m2_sub_hi / arb(8))
+    radial_sub = M2_sub_hi * r_max / (arb(2) * (arb(1) - Q(1, 80)))
+    assert cusp_sub_drop > radial_sub, f"Subcritical Case C failed: {cusp_sub_drop} vs {radial_sub}"
+    print(f"[CHECK 11 PASS] Self-contained subcritical [0, lambda_0] certified! (Case A <= {(EhG_sub_hi + err_in_sub + err_tail_sub).upper()} < {M2_sub_lo}, Case C {cusp_sub_drop.lower()} > {radial_sub.upper()}) ({time.time()-t_start:.1f}s)", flush=True)
 
     # === CHECK 10: Self-AST Zero-Float Audit ===
     src = Path(__file__).read_text(encoding="utf-8")
