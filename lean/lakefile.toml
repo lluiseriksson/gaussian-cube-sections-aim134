@@ -1,0 +1,11 @@
+name = "gaussian_cube_sections"
+version = "0.1.0"
+defaultTargets = ["GaussianCubeSections", "AuditAxioms"]
+
+[[lean_lib]]
+name = "GaussianCubeSections"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+moreLeanArgs = ["-DwarningAsError=true"]

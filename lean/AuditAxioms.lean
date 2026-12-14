@@ -1,0 +1,23 @@
+import GaussianCubeSections
+
+#print axioms GaussianCubeSections.platykurticity_identity
+#print axioms GaussianCubeSections.platykurticity_sign_large_b
+#print axioms GaussianCubeSections.platykurticity_series_coeff_pos
+#print axioms GaussianCubeSections.platykurticity_linear_cancellation
+#print axioms GaussianCubeSections.large_b_ratio_identity
+#print axioms GaussianCubeSections.large_b_ratio_lt_one
+#print axioms GaussianCubeSections.large_b_hs_identity
+#print axioms GaussianCubeSections.large_b_hs_contraction
+#print axioms GaussianCubeSections.bonferroni_quadratic_identity
+#print axioms GaussianCubeSections.bonferroni_quadratic_ge
+#print axioms GaussianCubeSections.bonferroni_exponent_separation
+#print axioms GaussianCubeSections.completion_of_square_2d
+#print axioms GaussianCubeSections.sign_change_weighting_core
+#print axioms GaussianCubeSections.large_b_sin_gauss_exponent
+#print axioms GaussianCubeSections.witness_r0_bracket
+#print axioms GaussianCubeSections.witness_r1_threshold_n6
+#print axioms GaussianCubeSections.witness_bgmn_strict_improvement
+#print axioms GaussianCubeSections.witness_caseB_factor
+#print axioms GaussianCubeSections.witness_b0_platykurtic
+#print axioms GaussianCubeSections.witness_caseC_radius
+#print axioms GaussianCubeSections.witness_lipschitz_half
