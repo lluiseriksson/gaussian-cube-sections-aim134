@@ -86,7 +86,7 @@ jobs:
                   assert bad not in txt, f"Found unicode dash {repr(bad)} in {rel}"
               for i, line in enumerate(txt.splitlines(), 1):
                   stripped = line.lstrip()
-                  if stripped.startswith("%") or stripped.startswith("```"):
+                  if stripped.startswith("%") or stripped.startswith("```") or stripped.startswith("| :---"):
                       continue
                   if "--" in line and not ("\\texttt{" in line or "http" in line or "CI" in line):
                       # Reject en-dash/em-dash LaTeX prose '--'
