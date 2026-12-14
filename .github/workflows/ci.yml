@@ -50,9 +50,12 @@ jobs:
           from pathlib import Path
 
           src = Path("GaussianCubeSections.lean").read_text(encoding="utf-8")
+          # Strip Lean block and line comments before scanning for forbidden keywords
+          code = re.sub(r"/-.*?-/", "", src, flags=re.S)
+          code = re.sub(r"--[^\n]*", "", code)
           for forbidden in [r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"\baxiom\b"]:
-              if re.search(forbidden, src):
-                  raise SystemExit(f"Forbidden token matched in Lean source: {forbidden}")
+              if re.search(forbidden, code):
+                  raise SystemExit(f"Forbidden token matched in Lean code: {forbidden}")
 
           log = Path("lake_build.log").read_text(encoding="utf-8")
           allowed = {"propext", "Quot.sound"}
